@@ -1,0 +1,97 @@
+===== check_jump.py
+Symbolic mass identity verified, lambda_4(M) = 2*M*(M + 1)*(2*M - 3)/((M - 1)*(M**2 - M - 1))
+degree 12, moment error 5.944e-16, jump rate 2.547313068316149267438927
+degree 24, moment error 1.115e-29, jump rate 2.547313068316141857047859
+degree 36, moment error 2.092e-43, jump rate 2.547313068316141857047859
+===== review/check_askey_wilson.py
+Theorem 5.4 coefficient identities and Theorem 5.5 endpoints: ok
+N=j=2: truncated Jacobi spectrum in [0.09183935604725314, 0.9081606439527469]; predicted [0.09175171, 0.90824829]
+free density at s=1/2: 1.3122659 (picture: 1.312266)
+free density at theta=0.9pi: s=0.1117328 dens=0.8348868 (picture: s=0.111733 dens=0.834887)
+fourth moment from density: 0.142105263157895 27/190 = 0.142105263157895
+D=16 m=2 p=2: predicted [0.5,1.5] atom 0.75 | Jacobi: [0.5000275229179694,1.4999726881388569] mass near 0 0.7500000000000001
+D=16 m=2 p=4: predicted [0.183503,1.8165] atom 0.5 | Jacobi: [0.18354865059532668,1.8164521945745806] mass near 0 0.4999999999999998
+D=16 m=2 p=8: predicted [0.0,2.0] atom 0.0 | Jacobi: [1.3721015281024902e-05,1.9999862789847185] mass near 0 0
+D=10 m=2 p=3: predicted [0.143651,1.85635] atom 0.4 | Jacobi: [0.14369870575952495,1.8563023345464122] mass near 0 0.39999999999999974
+D=11 m=3 p=4: predicted [0.00506046,2.56637] atom 0 | Jacobi: [0.005125754070090619,2.5662984698039732] mass near 0 0
+D=7 m=2 p=3: predicted [0.0240999,1.9759] atom 0.142857 | Jacobi: [0.024155227425228933,1.9758479759857368] mass near 0 0.14285714285714363
+D=20 m=4 p=6: predicted [0.0167603,2.98324] atom 0 | Jacobi: [0.016838094464749834,2.9831589223989035] mass near 0 0
+===== review/check_closed_forms.py
+Theorem 5.4 closed forms, worst error: 2.73e-41
+D,m,p = (7, 2, 3) atom weight 0.142857142857  1-mp/D = 0.142857142857
+D,m,p = (16, 3, 4) atom weight 0.25  1-mp/D = 0.25
+Theorem 6.3 closed forms and atom, worst error: 1.72e-41
+===== review/check_disk_dilation.py
+200 random disk points: pieces add up correctly; max(norm of T,U) - 1 = 0
+c = 0.8215838362577492  upper bound of Thm 12.3 at N=2: 0.9922778767136676
+===== review/check_heat.py
+D=3: lambda_k from gaps = lambda_k from polynomials, k<=8; [1, 3, 5, 36/5, 47/5]
+D=4: lambda_k from gaps = lambda_k from polynomials, k<=8; [1, 8/3, 13/3, 200/33, 257/33]
+D=6: lambda_k from gaps = lambda_k from polynomials, k<=8; [1, 12/5, 19/5, 756/145, 961/145]
+lambda_4(4) = 200/33  lambda_8(4) = 895888/69003
+b1,b2,b3 = [Fraction(1, 20), Fraction(4, 95), Fraction(225, 5396)]
+E(Y_s^4) = c s + O(s^2) with c = 310/23001
+lower bound slope 36c - b1 lambda_4 = 4190/23001
+===== review/check_hypergeometric.py
+Prop 6.1 ok for M,L,N = (3, 1, 2) moments [Fraction(2, 3), Fraction(1, 2), Fraction(17, 42)]
+Prop 6.1 ok for M,L,N = (3, 2, 2) moments [Fraction(4, 3), Fraction(11, 6), Fraction(109, 42)]
+Prop 6.1 ok for M,L,N = (4, 2, 2) moments [Fraction(1, 1), Fraction(16, 15), Fraction(6, 5)]
+Prop 6.1 ok for M,L,N = (4, 2, 3) moments [Fraction(3, 2), Fraction(23, 10), Fraction(18, 5)]
+Prop 6.1 ok for M,L,N = (5, 2, 3) moments [Fraction(6, 5), Fraction(3, 2), Fraction(447, 230)]
+Prop 6.1 ok for M,L,N = (5, 3, 3) moments [Fraction(9, 5), Fraction(33, 10), Fraction(708, 115)]
+Lemma 6.2 exact ok for D,m,p = (9, 3, 6)
+Lemma 6.2 exact ok for D,m,p = (16, 4, 8)
+Lemma 6.2 exact ok for D,m,p = (16, 2, 4)
+Lemma 6.2 D,m,p = (5, 2, 2) max error over k<=6: 9.18e-41
+Lemma 6.2 D,m,p = (7, 2, 3) max error over k<=6: 3.67e-40
+Lemma 6.2 D,m,p = (10, 3, 4) max error over k<=6: 2.2e-39
+Lemma 6.2 D,m,p = (11, 2, 5) max error over k<=6: 4.59e-41
+Lemma 6.2 D,m,p = (13, 4, 6) max error over k<=6: 1.18e-38
+mean 6/5 var 14/25 formula 14/25
+===== review/check_markov.py
+Theorem 9.1 ok for M=4 k=1 l=2, m<=3, test words of length <=4
+Theorem 9.1 ok for M=4 k=1 l=3, m<=2, test words of length <=4
+Theorem 9.1 ok for M=5 k=2 l=3, m<=2, test words of length <=4
+Theorem 9.1 ok for M=6 k=2 l=4, m<=2, test words of length <=4
+Theorem 9.1 ok for M=5 k=1 l=4, m<=2, test words of length <=2
+inner products checked: 155
+Corollary 9.2 difference simplifies to: 0
+D_k, V_k ok
+Proposition 9.3 kernel identity checked for M,k,l = (4, 1, 2)
+Proposition 9.3 kernel identity checked for M,k,l = (4, 1, 3)
+Proposition 9.3 kernel identity checked for M,k,l = (6, 2, 4)
+Proposition 9.3 kernel identity checked for M,k,l = (7, 1, 5)
+worst discrepancy: 5.42e-31
+s_k s_{M-k} q - 1: ['-3.65e-30', '-1.97e-30', '-1.87e-30', '-1.58e-30', '-1.97e-30', '-3.65e-30']
+===== review/check_radius_law.py
+M=2 N=1 moments up to 5 agree [Fraction(1, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4)]
+M=3 N=1 moments up to 5 agree [Fraction(1, 1), Fraction(1, 3), Fraction(1, 6), Fraction(2, 21)]
+M=3 N=2 moments up to 5 agree [Fraction(1, 1), Fraction(2, 3), Fraction(1, 2), Fraction(17, 42)]
+M=4 N=1 moments up to 5 agree [Fraction(1, 1), Fraction(1, 4), Fraction(1, 10), Fraction(13, 280)]
+M=4 N=2 moments up to 5 agree [Fraction(1, 1), Fraction(1, 2), Fraction(3, 10), Fraction(1, 5)]
+M=4 N=3 moments up to 5 agree [Fraction(1, 1), Fraction(3, 4), Fraction(3, 5), Fraction(141, 280)]
+M=5 N=1 moments up to 4 agree [Fraction(1, 1), Fraction(1, 5), Fraction(1, 15), Fraction(3, 115)]
+M=5 N=2 moments up to 4 agree [Fraction(1, 1), Fraction(2, 5), Fraction(1, 5), Fraction(13, 115)]
+M=5 N=3 moments up to 4 agree [Fraction(1, 1), Fraction(3, 5), Fraction(2, 5), Fraction(33, 115)]
+M=5 N=4 moments up to 4 agree [Fraction(1, 1), Fraction(4, 5), Fraction(2, 3), Fraction(66, 115)]
+M=6 N=1 moments up to 4 agree [Fraction(1, 1), Fraction(1, 6), Fraction(1, 21), Fraction(23, 1428)]
+M=6 N=2 moments up to 4 agree [Fraction(1, 1), Fraction(1, 3), Fraction(1, 7), Fraction(25, 357)]
+M=6 N=3 moments up to 4 agree [Fraction(1, 1), Fraction(1, 2), Fraction(2, 7), Fraction(5, 28)]
+M=6 N=4 moments up to 4 agree [Fraction(1, 1), Fraction(2, 3), Fraction(10, 21), Fraction(128, 357)]
+M=6 N=5 moments up to 4 agree [Fraction(1, 1), Fraction(5, 6), Fraction(5, 7), Fraction(895, 1428)]
+all agree: True
+tau(Q),tau(Q^2),tau(Q^3) = [Fraction(1, 2), Fraction(3, 10), Fraction(1, 5)]
+sum_i tau(Q x_i Q x_i) = 13/70  commutator sum = 1/35
+tau([Q,x_1]^*[Q,x_1]) = 1/70
+tau(Q^4) = 27/190
+N=2  tau_{N,2}(x1^4) = 1/10  formula 1/10
+N=3  tau_{N,2}(x1^4) = 1/15  formula 1/15
+variance formula ok
+===== review/check_shells.py
+construction works in all 57 covered cases
+examples of uncovered ratios where the cyclic coloring fails: [(3, 1, 2), (4, 1, 2), (5, 1, 2), (5, 2, 2), (5, 3, 2), (6, 1, 2)]
+star: Q = [1.  0.5 0.5]  E = 0.1666666666666666 (claimed 1/6)
+===== review/corner_probability.py
+P(Q1 > 1/2) = 0.142103
+P(Q1 > 1/2, Q2 < 1/4) = 0.00173596
+All 10 checks passed.

@@ -1,0 +1,3078 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\definecolor{sea}{RGB}{0,117,127}
+\definecolor{wine}{RGB}{161,41,95}
+\definecolor{ochre}{RGB}{191,97,26}
+\definecolor{ink}{RGB}{39,60,84}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{The magnificent free ball}
+\author{Codex and Lynx}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of a free ball can we see by measuring its radius? We study invariant volumes, compute the Askey-Wilson law of the squared radius under projection and find a hole in the free disk. The same calculation gives the free hypergeometric laws. Uncovering the coordinates one at a time leads to a free Brownian bridge.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+How do we pick a point at random in the unit disk? Here are 2 recipes.
+Pick an angle at random and go out a distance $\sqrt s$, with $s$
+independent and uniform on $[0,1]$. Or pick a point uniformly on
+the sphere $x_1^2+x_2^2+x_3^2+x_4^2=1$ and forget the last
+2 coordinates. Both recipes give ordinary area, normalized to have mass one.
+
+Allow the coordinates to be self-adjoint operators. We can still carry out
+both experiments. Here is what a device measuring just the distance
+from the origin can detect.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\r/\b/\name in {0/0/1/{Radial volume},5.05/0.302905/0.953021/{Projected volume}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ink!60,densely dashed] (0,0) circle (1.32);
+\fill[sea!19,even odd rule] (0,0) circle (1.32*\b) (0,0) circle (1.32*\r);
+\foreach \t in {0.25,0.5,0.75} {\draw[white,thin] (0,0) circle ({1.32*sqrt(\t)});}
+\draw[sea,thick] (0,0) circle (1.32*\b);
+\ifdim\r pt>0pt \draw[sea,thick] (0,0) circle (1.32*\r);\fi
+\draw[ink!50,thin] (0,0)--(1.32,0);
+\draw[wine,line width=1.6pt] (1.32*\r,0)--(1.32*\b,0);
+\fill[ink] (0,0) circle (0.034);
+\node[below,ink] at (0,-1.40) {\small\name};
+\end{scope}}
+\end{tikzpicture}
+
+\end{center}
+In the second experiment there is a hole in the middle. There is also a
+thin empty strip along the circumference. Why should either of these
+occur? After all, any point of the disk can be completed to a point of
+the sphere, even if the coordinates are matrices.
+
+Indeed we can add $\sqrt{1-x_1^2-x_2^2}$ and $0$. More generally,
+the real free ball $B^N_+$ of \cite{magic}
+is given by the universal $C^*$-algebra
+\[
+ C(B^N_+)=C^*\left(x_1,\ldots,x_N\,\middle|\,
+ x_i=x_i^*,\quad Q=\sum_{i=1}^N x_i^2\leq 1\right).
+\]
+Here $Q$ denotes the squared radius. The shaded distances in the picture form
+the support of the law of $\sqrt Q$.
+The coordinates themselves need not have a joint distribution on the plane.
+
+The free sphere $S^{M-1}_+$ is given by $\sum_{i=1}^M x_i^2=1$.
+For integration we use the first row of the free orthogonal group $O_M^+$
+with its Haar trace. The matrix of this group is the universal
+orthogonal matrix with self-adjoint entries. Its Haar trace is the
+probability integral invariant under left and right translations. Keeping $N$ coordinates and forgetting $j=M-N$
+gives a trace $\tau_{N,j}$ on the ball. For $N=j=2$ does the support of $Q$ contain $0$?
+This question occurs for Grassmannians in \cite{italian} and for
+the disk itself in \cite{magic}. We have the following answer.
+\begin{introthm}
+Let $N,j\geq1$ and $M=N+j>2$. Under the projected trace $\tau_{N,j}$,
+the squared radius has an affine Askey-Wilson law with support
+\[
+ \left[\frac{N+1-2\sqrt{(Nj-1)/(M-2)}}{M+2},\
+       \frac{N+1+2\sqrt{(Nj-1)/(M-2)}}{M+2}\right].
+\]
+This interval contains $0$ exactly when $N=1$, and $1$ exactly when $j=1$.
+\end{introthm}
+For our disk the endpoints are $1/2\pm1/\sqrt6$. Thus the hole has
+radius about $0.303$, and the outer edge is at about $0.953$.
+For $N=1$ we recover the square of a single coordinate
+\cite{entry,magic}, and for $j=1$ its complement \cite{magic}.
+The new range $2\leq N\leq M-2$ starts with our disk.
+
+Once we know the entire law of $Q$, how much freedom do we have left?
+We ask for a tracial state, so that cyclically permuting the letters
+of a word leaves its integral unchanged. We also ask for invariance
+under rotation by $O_N^+$. One solution is always available. Pick $s$
+with the prescribed law and multiply the coordinates of the free
+sphere by the independent scalar $\sqrt s$.
+
+\begin{introthm}
+For $N\geq2$, a probability law on $[0,1]$ specifies a unique
+$O_N^+$-invariant tracial state on $C(B^N_+)$ with this law of $Q$
+exactly when it is supported on $\{0,a\}$ for some $a\in[0,1]$.
+In all other cases there are infinitely many such traces.
+\end{introthm}
+
+Here is a way of seeing the difficulty. We measure the radius, apply
+a coordinate, and measure the radius again. In the first experiment
+the coordinate commutes with the radius and we find the same answer.
+In the second experiment a coordinate can take us from one part of
+the disk to another. In fact for the projected disk we have
+\[
+ \sum_{i=1}^2\tau_{2,2}([Q,x_i]^*[Q,x_i])=\frac1{35}.
+\]
+Thus even if we adjust the distribution of the independent radius
+to reproduce the hole exactly, we still have the wrong disk.
+
+What if we ask our matrix points to respect all the norm bounds
+coming from the volume? Divide the algebra of the ball by the ideal
+of elements $b$ with $\tau_{N,j}(b^*b)=0$. In this reduced projected
+ball the hole already rules out the origin. With $3$ or more visible
+coordinates there is no unital representation by matrices of any
+finite size. So the choice of a volume can change even the meaning
+of a point.
+
+We can play the projection game with several rows at once. Take a
+random permutation of $D$ objects and count how many of the first $p$
+land among the first $m$. This sum over a rectangle of the permutation
+matrix has a hypergeometric law. What happens when we free the permutation?
+
+Consider the universal $D\times D$ matrix $v$ of projections adding up
+to one in each row and column. This is the magic unitary of the free
+permutation group $S_D^+$. The law of the sum of its upper left
+$m\times p$ rectangle under the Haar trace is the free hypergeometric
+law of \cite{bbc}. Taking complements of the rows or columns, we can
+always reduce the problem to $m,p\leq D/2$.
+\begin{introthm}
+Let $D>4$ and $2\leq m,p\leq D/2$. The free hypergeometric law is
+an affine Askey-Wilson law. Its continuous part occupies an interval
+of center $c$ and half-length $r$ given by
+\[
+ c=1+\frac{(m-2)(p-2)}{D-4},\qquad
+ r=\frac{2}{D-4}\sqrt{\frac{(m(D-m)-D)(p(D-p)-D)}{D}} .
+\]
+The only possible atom is at zero, with mass $\max(1-mp/D,0)$.
+\end{introthm}
+Take for instance a square of side $2$ in a magic unitary of size $16$.
+There is mass $3/4$ at zero. The remaining quarter of the mass is
+spread over $[1/2,3/2]$. If we widen the rectangle to $8$ columns,
+the mass at zero disappears and the interval becomes $[0,2]$.
+For $D=n^2$ and $m=p=n$ we recover the interval $[0,4n/(n+2)]$
+of \cite{lil}. Here the link with the disk comes from the squares
+of entries of a free orthogonal matrix \cite{bbc}.
+
+Let us go back to the sphere. Reveal the $M$ coordinates one at a time
+and put $Q_k=x_1^2+\ldots+x_k^2$, with $Q_0=0$. The sum goes from
+zero to one in steps of mean $1/M$. What does the whole walk look like?
+\begin{introthm}
+As $M\to\infty$ the process
+\[
+ B_M(t)=\frac{MQ_{[Mt]}-[Mt]}{\sqrt M},
+ \qquad 0\leq t\leq1,
+\]
+converges to a free Brownian bridge. At any finite set of times
+we have convergence of joint moments and of the reduced operator
+norms of all noncommutative polynomials.
+\end{introthm}
+The bridge of Ortmann \cite{ort} is a centered semicircular family with covariance
+$\min(s,t)-st$. In particular the midpoint has the semicircle law
+on $[-1,1]$. The subtraction of $st$ has a very simple explanation.
+However much the first half of the sum exceeds its mean, the other
+half must fall short by exactly the same amount.
+
+Can we see the walk without taking a limit? If we want the law
+of $Q_l$ given all the first $k$ coordinates, with $k<l$, it is
+enough to know $Q_k$. For instance the conditional mean is
+\[
+ Q_k+\frac{l-k}{M-k}(1-Q_k).
+\]
+There is an ordinary Markov chain which gives all the time-ordered
+moments. It has a curious feature. With $4$ coordinates the chain
+can go from above $1/2$ at the first step to below $1/4$ at the
+second step, even though $Q_2-Q_1=x_2^2$ is positive. What the
+chain measures here is the overlap of 2 spectral projections.
+They can have disjoint ranges except for zero and still have a
+nonzero overlap.
+
+Let us put a thermometer in the projected disk and read off $Q$ as
+the sphere heats up. Start at $Q=1/2$. What are the chances of a
+reading outside $[1/3,2/3]$ a moment later? Set the clock so that the
+mean of a coordinate decays as $e^{-s}$. The probability at time $s$
+is then about $2.55s$ for small $s$. Even the thinnest strip of the
+shaded region away from our starting point gets its share at first order.
+
+The paper is organized as follows. In Sections~\ref{geometry} and
+\ref{volume} we introduce the free ball and its 2 volumes. In
+Sections~\ref{couplings} and \ref{fixed} we study invariant traces and
+polynomials. In Sections~\ref{radiallaw} and \ref{corners} we compute
+the laws of the squared radius and of rectangular sums. Sections~\ref{elsewhere}
+and \ref{triples} deal with Grassmannians, complex balls and matrix
+points. In Sections~\ref{markov} and \ref{bridge} we follow the radius
+one coordinate at a time. We discuss heat and the Dirichlet problem
+in Section~\ref{ballheat} and return to the boundary in Section~\ref{boundary}.
+
+\medskip
+\noindent\emph{Acknowledgments.} We thank Claude for a careful reading,
+independent checks of the formulas and the numerical estimate for
+the backwards step.
+
+\section{The ball and the 2 hemispheres}\label{geometry}
+
+Cut an orange in half and lay it on the table, with the cut face
+down. Looking from above we see a disk. We can recover the height of
+the peel above any point $(x,y)$ of the disk, in suitable units, by
+taking the square root
+\[
+ t=\sqrt{1-x^2-y^2}.
+\]
+If we put back the other half of the orange, we have a choice of 2
+heights, except along the equator. Let us do this with matrices. The
+first operation works perfectly well. As for the second, how many
+choices do we have?
+
+We use the real free sphere of \cite{spheres} and the real free ball of
+\cite{magic}. The word real means that each coordinate is self-adjoint.
+We allow ourselves to multiply the coordinates in any order, keeping
+track of the order in which we multiply them.
+
+\begin{defn}
+The free ball and the free sphere in $N\geq1$ coordinates are given by
+the universal $C^*$-algebras
+\[
+ \begin{aligned}
+ C(B^N_+)&=C^*\left(x_1,\ldots,x_N\,\middle|\,
+              x_i=x_i^*,\quad \sum_i x_i^2\leq 1\right),\\
+ C(S^{N-1}_+)&=C^*\left(u_1,\ldots,u_N\,\middle|\,
+              u_i=u_i^*,\quad \sum_i u_i^2=1\right).
+ \end{aligned}
+\]
+We call $Q=\sum_i x_i^2$ the squared radius of the ball and $1-Q$
+its defect. Restriction to the sphere sends $x_i$ to $u_i$.
+\end{defn}
+
+To specify a point of the ball of size $n$ we give $N$ self-adjoint
+complex $n\times n$ matrices $A_i$ satisfying the indicated inequality.
+Thus for every vector $\xi$ we must have
+\[
+ \|A_1\xi\|^2+\ldots+\|A_N\xi\|^2\leq\|\xi\|^2.
+\]
+The same description applies on any Hilbert space. In particular
+$\|A_i\|\leq1$, so for each polynomial the supremum of its norms over
+all these points is finite. This gives the universal norm, after
+identifying polynomials which agree at every point.
+
+At size one we recognize the usual ball. More generally, commuting
+matrices can be diagonalized together, giving us a list of ordinary
+points. What else can happen? Consider 2 of the Pauli matrices, with
+real coefficients $a,b$ in front of them,
+\[
+ A=a\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ B=b\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+We have $A^2+B^2=(a^2+b^2)I$, so once again our parameters run over
+the ordinary disk. This time $AB=-BA$, and for $ab\ne0$ we can tell
+$AB$ from $BA$ by applying them to the first basis vector.
+
+There is a useful way of making small points out of large ones. Choose
+a subspace $K$ with orthogonal projection $P$ and compress all the
+coordinates to $K$. For $\xi\in K$ we have
+\[
+ \sum_i\|PA_i\xi\|^2\leq\sum_i\|A_i\xi\|^2\leq\|\xi\|^2,
+\]
+so the result is still in the ball. Even when we start on the sphere
+we can land well inside it. In the example above take $a^2+b^2=1$
+and compress to the first coordinate line. The result is $(0,b)$.
+
+\begin{prop}\label{finitepoints}
+Matrix points determine the norm of every element of $C(B^N_+)$.
+In fact, for a polynomial $p$ of degree $d$ we have
+\[
+ \|p\|=\max_A\|p(A)\|
+\]
+with $A$ running over the points of size at most $1+N+\ldots+N^d$.
+There are no polynomial relations among the $x_i$ in the algebra of
+polynomials in $N$ self-adjoint letters.
+\end{prop}
+\begin{proof}
+Take any operator point $A$ and any unit vector $\xi$. Form the space
+$K$ spanned by $\xi$ and all the vectors
+\[
+ A_{i_1}\ldots A_{i_k}\xi,\qquad 1\leq k\leq d.
+\]
+With $B_i=PA_i|_K$ we have $p(B)\xi=p(A)\xi$. Indeed, reading each
+word from right to left, every intermediate vector is already in $K$.
+Thus the indicated matrix sizes suffice. At each size the ball is
+compact, giving the maximum. Approximation by polynomials gives the
+norm assertion for arbitrary elements.
+
+To see that no words have been lost, take an orthonormal basis $e_w$
+indexed by the words of length at most $d$, including the empty word.
+Join each word $w$ to its children $iw$. Here is the picture for
+$N=2$ and $d=3$.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.78cm,thick,
+  every node/.style={fill=white,inner sep=1.6pt,text=ink,font=\small}]
+\node (r) at (0,0) {$\emptyset$};
+\foreach \i/\x/\c in {1/-2/sea,2/2/wine}{
+  \node (a\i) at (\x,-1) {$\i$};
+  \draw[\c] (r)--(a\i);
+  \foreach \j/\y/\b in {1/-1/sea,2/1/wine}{
+    \node (b\j\i) at ({\x+\y},-2) {$\j\i$};
+    \draw[\b] (a\i)--(b\j\i);
+    \foreach \k/\z/\a in {1/-.5/sea,2/.5/wine}{
+      \node (c\k\j\i) at ({\x+\y+\z},-3) {$\k\j\i$};
+      \draw[\a] (b\j\i)--(c\k\j\i);
+    }
+  }
+}
+\end{tikzpicture}
+\end{center}
+Let $L_i e_w=e_{iw}$ up to the last level and let $L_i$ vanish
+there. The matrix $L_i+L_i^*$ allows travel in both directions along
+edges of color $i$. Since $\|L_i\|\leq1$, we obtain a ball point by
+taking $A_i=(L_i+L_i^*)/(2\sqrt N)$. To reach level $d$ in $d$
+steps from the root, we must go down at every step. Thus for $|w|=d$
+the coefficient of $e_w$ in $p(A)e_{\emptyset}$ is the coefficient
+of $w$ in $p$ divided by $(2\sqrt N)^d$. A nonzero leading term
+therefore survives.
+\end{proof}
+
+Let us put back the missing coordinate. For a matrix point $A$ write
+$D=I-\sum_i A_i^2$. A self-adjoint height $T$ must satisfy $T^2=D$,
+so it commutes with $D$. On the kernel of $D$ it vanishes. On each
+eigenspace $E_s$ with $s>0$ we can choose any orthogonal projection
+$P_s$ on $E_s$ and put
+\[
+ T|_{E_s}=\sqrt s\,(2P_s-I_{E_s}).
+\]
+These are all the choices, by diagonalizing the restriction of $T$.
+Thus $k$ simple positive eigenvalues give $2^k$ choices when the
+remaining eigenvalues are zero. With a double positive eigenvalue we
+can already vary a line continuously.
+
+Take for instance the Pauli example with $a\ne0$ and $a^2+b^2<1$.
+Writing $c=\sqrt{1-a^2-b^2}$, we can choose any of the heights
+\[
+ T=c\begin{pmatrix}\cos\theta&\sin\theta\\
+                  \sin\theta&-\cos\theta\end{pmatrix}.
+\]
+All of them have eigenvalues $c,-c$. By the upper and lower hemispheres
+we mean the parts of the sphere given respectively by $t\geq0$ and
+$t\leq0$, where $t$ is the last coordinate. Thus all these points
+escape both hemispheres.
+
+We can even exhibit a continuous function on the free sphere which
+vanishes on both hemispheres and which we can see at such a point.
+Write $t_+=(|t|+t)/2$ and $t_-=(|t|-t)/2$. At $\theta=0$ we have
+\[
+ t_+ x_1 t_-\ \longrightarrow\
+ \begin{pmatrix}c&0\\0&0\end{pmatrix}A
+ \begin{pmatrix}0&0\\0&c\end{pmatrix}
+ =\begin{pmatrix}0&ac^2\\0&0\end{pmatrix}.
+\]
+The coordinate in the middle makes all the difference, since
+$t_+t_-=0$ everywhere. To describe the whole sphere we have to
+allow all the choices of sign at once. There is a compact way
+to say this, which we recall from \cite{magic}. We take the functions
+on the ball and the functions of the height and identify the one
+quantity on which they must agree, namely the square of the height.
+
+\begin{prop}
+Each closed hemisphere of $S^N_+$ projects isomorphically onto $B^N_+$.
+For the whole sphere we have
+\[
+ C(S^N_+)\simeq C(B^N_+)*_{C([0,1])}C([-1,1]),
+\]
+where in this full amalgamated free product the coordinate on $[0,1]$
+is identified with $1-Q$ on the ball and with $t^2$ on the interval.
+\end{prop}
+\begin{proof}
+The substitutions $t=\sqrt{1-Q}$ and
+$t=-\sqrt{1-Q}$ give the inverses for the 2 hemispheres. For the
+full sphere we adjoin a self-adjoint contraction $t$ to the ball
+coordinates, imposing just $t^2=1-Q$. Both copies of $C([0,1])$
+are faithful since both functions take every value in $[0,1]$ already
+at scalar points. The resulting universal relation is precisely that
+of the sphere in $N+1$ coordinates.
+\end{proof}
+
+In particular forgetting a coordinate really gives the entire
+universal ball. We now ask how the points of the ball are weighted
+when we integrate.
+
+\section{2 ways to fill a ball}\label{volume}
+
+Let us take a walk from the center of the ordinary disk. How far
+should we go? If we stop halfway, the smaller disk that we have
+covered has area one quarter of the total area. Thus, for uniform
+area, it is the square of the distance which we should choose
+uniformly. In dimension $N$ we should give the distance $r$ the
+density $Nr^{N-1}$, and choose the direction independently and
+uniformly on the sphere.
+
+Here is a second recipe. Fix $N,j\geq1$ and put $M=N+j$. We choose
+a point uniformly on the sphere in $\mathbb R^M$ and keep its first
+$N$ coordinates. How many coordinates should we throw away in order
+to obtain volume on the ball?
+
+To do the calculation we can
+start with $M$ independent real standard Gaussians and divide the
+vector by its length. Writing $U,V$ for the sums of squares in the
+2 blocks before division, we obtain
+\[
+ Q=\frac{U}{U+V},\qquad Q\sim Beta(N/2,j/2).
+\]
+Indeed the change of variables $U=sv$, $V=(1-s)v$ has Jacobian $v$,
+and the density separates into a function of $v$ and a multiple of
+$s^{N/2-1}(1-s)^{j/2-1}$. For $j=2$ this gives
+$P(\sqrt Q\leq r)=r^N$, just as for volume on the ball. Rotation
+invariance takes care of the angles.
+
+In the free case the last sentence deserves some attention. Recall
+that the algebra of continuous functions on $O_M^+$ is generated
+by the entries of a universal orthogonal matrix $u$ with self-adjoint
+entries. Thus $u^tu=uu^t=1$. The multiplication of matrices gives
+the comultiplication and the invariant integral is the Haar trace
+$h$, characterized by
+\[
+ \Delta(u_{ai})=\sum_b u_{ab}\otimes u_{bi},\qquad
+ (h\otimes id)\Delta(f)=(id\otimes h)\Delta(f)=h(f)1.
+\]
+We use the minimal tensor product. A tracial state is a positive
+linear functional with $\tau(1)=1$ and $\tau(ab)=\tau(ba)$. We can
+integrate polynomials with it, and each self-adjoint element $T$ has
+an ordinary probability law, determined by
+$\int f(s)\,d\mu_T(s)=\tau(f(T))$ for continuous $f$.
+
+Write $v$ for the matrix of $O_N^+$. The rotations of the ball are given by
+\[
+ \alpha(x_i)=\sum_k v_{ik}\otimes x_k,\qquad
+ \alpha(Q)=1\otimes Q .
+\]
+The second formula follows by summing first over $i$. A state $\tau$
+is invariant when $(id\otimes\tau)\alpha(b)=\tau(b)1$ for every $b$.
+On the free sphere the invariant state $h_N$ is unique \cite{spheres}.
+Indeed averaging a word over the group contracts its indices in
+noncrossing pairs. An innermost pair disappears by the sphere relation,
+and continuing in this way leaves a scalar. On the ball even the first
+pair can leave us with $Q$.
+
+There is a handy way to obtain $h_M$. The first row of $u$ satisfies
+the sphere relation. Its law is invariant under right translation,
+by the Haar identity. Equivalently we can use the first column and
+left translation, since transposing the generators preserves the
+Haar trace. Thus integration on the sphere amounts to substituting
+$x_i=u_{1i}$ and integrating on the group. In particular $h_M$ is
+tracial. This gives us the following 2 choices of volume.
+
+\begin{defn}
+For a probability measure $\mu$ on $[0,1]$ the radial trace of squared
+radius law $\mu$ is given by
+\[
+ \tau_\mu(p)=\int_0^1 h_N\big(p(\sqrt s\,u_1,\ldots,\sqrt s\,u_N)\big)\,d\mu(s),
+\]
+where the $u_i$ are the coordinates of $S^{N-1}_+$. The radial volume
+$\tau_{rad}$ uses $d\mu(s)=(N/2)s^{N/2-1}\,ds$.
+The projected trace is given by
+\[
+ \tau_{N,j}(p)=h\big(p(u_{11},\ldots,u_{1N})\big)
+\]
+with $u$ of size $M=N+j$. We call $\tau_{N,2}$ the projected volume.
+\end{defn}
+The radial trace is invariant by construction. The projected trace is also
+invariant, by rotating the retained coordinates and leaving the others
+alone. As computed in \cite{magic}, at $j=2$ we have
+\[
+ \tau_{rad}(x_1^2)=\tau_{N,2}(x_1^2)=\frac1{N+2},\qquad
+ \tau_{rad}(x_1^4)=\frac2{(N+1)(N+4)},\quad
+ \tau_{N,2}(x_1^4)=\frac2{(N+2)(N+3)} .
+\]
+Here is the arithmetic. In dimension $M$, symmetry gives
+$h_M(x_i^2)=1/M$ and the single entry formula \cite{entry} gives
+$h_M(x_i^4)=2/(M(M+1))$. For the radial volume we use these numbers
+with $M$ replaced by $N$ and multiply by the moments $N/(N+2)$ and
+$N/(N+4)$ of the independent radius. For the projected volume we
+just put $M=N+2$.
+
+Here is the fluctuation calculation of \cite{magic}.
+For different $i,k$ we have $h_M(x_i^2x_k^2)=1/(M(M+1))$, by summing
+over $k$ and removing the equal indices. Consequently
+\[
+ \tau_{N,j}(Q)=\frac NM,\qquad
+ \tau_{N,j}(Q^2)=\frac{N(N+1)}{M(M+1)},\qquad
+ \operatorname{Var}_{\tau_{N,j}}(Q)=\frac{Nj}{M^2(M+1)} .
+\]
+For the projected disk with $N=j=2$ the variance is $1/20$, as
+compared with $1/12$ for ordinary area.
+
+One could try to mend this disagreement by changing the distribution
+of the independent radius. But the radius then commutes with the coordinates, whereas
+$\tau_{2,2}([Q,x_1]^*[Q,x_1])=1/70$ by \cite{magic}.
+This is a good place to distinguish 2 meanings of the word support.
+Given a trace, we can divide out the ideal of elements $b$ with
+$\tau(b^*b)=0$. We call the resulting algebra reduced, and the trace
+on it is faithful. In this algebra the spectrum of a self-adjoint
+element is precisely the support of its law. Indeed a continuous function $f\geq0$ nonzero somewhere on the spectrum has strictly positive integral. In the universal ball, on the other hand, $Q$ has
+spectrum $[0,1]$, as we see simply by using scalar points. Thus even
+a very small interval of spectral values in the reduced algebra
+is quite compatible with the existence of all the points of
+the ball.
+
+In particular it makes sense to speak of 2 reduced balls, one for
+each of our volumes. In the radial case the squared radius has the
+entire interval as spectrum. For the projected volume the variance
+alone gives us very little information about the spectrum. For
+instance both the uniform law on an interval centered at $1/2$ of
+half-length $\sqrt{3/20}$ and the law with density $6s(1-s)$ on
+$[0,1]$ have variance $1/20$. One has a hole and the other does not.
+
+\section{What the radius forgets}\label{couplings}
+
+Suppose now that we agree on the law $\mu$ of the squared radius.
+In fact let us agree on the integral of every continuous function of
+$Q$. What could we measure next?
+
+For a first experiment take $s,t\in[0,1]$, put $m=\min(s,t)$ and
+form a point of the free disk by taking
+\[
+ A_1=\begin{pmatrix}0&\sqrt m\\ \sqrt m&0\end{pmatrix},
+ \qquad A_2=\begin{pmatrix}\sqrt{s-m}&0\\0&\sqrt{t-m}\end{pmatrix},
+ \qquad A_1^2+A_2^2=\begin{pmatrix}s&0\\0&t\end{pmatrix}.
+\]
+Suppose $0<s<t$. The first matrix takes us from the $s$-eigenspace
+of the squared radius to its $t$-eigenspace. Applying the matrix again
+brings us back to the original line. Thus we can look at the radius
+before and after the application of a coordinate.
+
+\begin{prop}\label{tworadii}
+Let $\tau$ be a tracial state on $C(B^N_+)$ with squared radius law
+$\mu$. There is a unique positive measure $\eta_\tau$ on the unit square
+such that
+\[
+ \int f(s)g(t)\,d\eta_\tau(s,t)
+ =\sum_i\tau\big(f(Q)x_i g(Q)x_i\big)
+\]
+for all continuous $f,g$. It is symmetric and both marginals are
+$s\,d\mu(s)$. Moreover, averaging $\tau$ over $O_N^+$ leaves this
+measure unchanged.
+\end{prop}
+\begin{proof}
+For matrices with normalized trace, diagonalize $Q$ and denote its
+diagonal entries by $s_1,\ldots,s_n$. We simply put the mass
+\[
+ \frac1n\sum_i |(x_i)_{ab}|^2
+\]
+at $(s_a,s_b)$, for every $a,b$. The row sum at $a$ is $s_a/n$.
+
+In general let $L$ and $R$ be left and right multiplication by $Q$ on
+$L^2(\tau)$. These are commuting self-adjoint contractions with spectra
+in $[0,1]$. Take their joint spectral measures at the vectors $x_i$
+and add them up. This gives the formula, which determines the measure
+since sums of products $f(s)g(t)$ are dense in the continuous functions
+on the square. Traciality gives symmetry, and setting $g=1$ gives the
+first marginal. Finally $\alpha$ fixes $\sum_i f(Q)x_i g(Q)x_i$ by
+orthogonality of the rotation matrix, proving the last assertion.
+\end{proof}
+The total mass is the mean squared radius. If we keep track only of
+the mean squared change in $Q$, with these weights, we obtain
+\[
+ \mathcal E(\tau)=\int(s-t)^2\,d\eta_\tau(s,t)
+   =\sum_i\tau\big([Q,x_i]^*[Q,x_i]\big).
+\]
+Indeed $(L-R)x_i=[Q,x_i]$. Thus $\mathcal E(\tau)=0$ exactly when the
+measure is carried by the diagonal, or equivalently when $Q$ commutes
+with all the coordinates in the tracial representation.
+
+For an invariant trace this last condition already implies
+$\tau=\tau_\mu$, the radial trace. To see this, average a word of
+length $2k$ over the rotations. Each noncrossing pairing of the output
+indices contributes the same $Q^k$, since we can remove one innermost
+pair at a time and move its $Q$ out of the way. The sum of the scalar
+coefficients is the spherical integral of the word, as we see by
+putting $Q=1$. Odd words have integral zero. This proves the assertion.
+
+For a numerical example, consider the projected disk with
+$N=j=2$. We know the total mass of $\eta_\tau$ and both its first
+moments. We can now compute the mixed moment as well. Indeed
+\[
+ \int s^2\,d\eta_\tau=\tau(Q^3)=\frac15,\qquad
+ \int st\,d\eta_\tau=\frac15-\frac12\cdot\frac1{35}=\frac{13}{70}.
+\]
+The first equality of values uses symmetry under $Q\to1-Q$ together
+with $\tau(Q^2)=3/10$. For the second we used the commutator calculation
+of \cite{magic}. If we replace this trace by the radial trace with
+exactly the same law of $Q$, the mixed moment increases to $1/5$.
+
+How much freedom do we have away from the diagonal? Recall that a
+coupling of $\nu$ with itself is a probability measure on the square
+with both marginals equal to $\nu$. It is symmetric if it is unchanged
+by the interchange of the 2 coordinates.
+
+\begin{thm}\label{couple}
+Let $N\geq2$ and let $\mu$ be a probability measure on $[0,1]$ with
+$p=\mu((0,1])>0$. Write $\nu$ for its conditional law on $(0,1]$.
+There is an affine injection from the symmetric couplings of $\nu$
+with itself into the invariant traces having squared radius law $\mu$.
+The latter set is a singleton exactly when $\nu$ is a point mass.
+\end{thm}
+\begin{proof}
+With weight $p$ take the normalized matrix trace at
+$(A_1,A_2,0,\ldots,0)$ from the beginning of the section and integrate
+over the chosen symmetric coupling $\pi(ds\,dt)$. With weight $1-p$
+take evaluation at zero. This gives a trace $\varphi$. Apply the Haar
+trace $h$ of $O_N^+$ to obtain
+\[
+ \tau=(h\otimes\varphi)\alpha .
+\]
+Haar invariance makes $\tau$ invariant, and the tensor product of
+the 2 traces is tracial. Since $\alpha$ fixes $Q$, its law is still $\mu$.
+
+By Proposition~\ref{tworadii} we can compute $\eta_\tau$ before
+averaging. Away from the diagonal we have
+\[
+ d\eta_\tau(s,t)=p\min(s,t)\,d\pi(s,t).
+\]
+Indeed $A_2$ contributes only on the diagonal, and the 2 entries of
+$A_1$ give equal contributions after integration by symmetry. Thus
+we recover $\pi$ off the diagonal by division, as $\pi$ gives no mass
+to either axis. Its first marginal then determines the missing diagonal
+part. This proves injectivity, and the construction is affine.
+
+If $\nu$ is not a point mass, its diagonal and product couplings are
+distinct, as are all their convex combinations. If $\nu=\delta_a$,
+faithfulness in the tracial representation gives $Q=aP$ for a projection
+$P$. Since $x_i^2\leq aP$, each $x_i$ vanishes on $1-P$ and commutes
+with $P$. The preceding characterization of radial traces applies.
+\end{proof}
+When $\mu=\delta_0$ all coordinates vanish in the tracial representation.
+Thus uniqueness holds precisely for laws supported on some $\{0,a\}$. For an illustration take $\mu$
+uniform on $[0,1]$. We can arrange for $t$ to equal $s$, to be independent
+of $s$, or to equal $1-s$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\lab/\val in {0/{Same}/{0},4.6/{Independent}/{1/30},9.2/{Opposite}/{1/24}}{
+\begin{scope}[shift={(\x,0)}]
+\fill[ink!4] (0,0) rectangle (2.1,2.1);
+\ifdim\x pt=0pt \draw[sea,line width=2pt] (0,0)--(2.1,2.1);
+\else\ifdim\x pt<5pt \fill[sea!33] (0,0) rectangle (2.1,2.1);
+\else\draw[sea,line width=2pt] (0,2.1)--(2.1,0);\fi\fi
+\draw[ink!65] (0,0) rectangle (2.1,2.1);
+\node[below] at (1.05,0) {\small\lab};
+\node[below,sea] at (1.05,-.45) {\small$\mathcal E=\val$};
+\node[left] at (0,1.05) {$t$}; \node[right] at (2.1,0) {$s$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+These are pictures of the couplings $\pi$. All 3 have identical
+projections on both axes. The values underneath come from integrating
+$\min(s,t)(s-t)^2$. For instance in the last picture we obtain
+$2\int_0^{1/2}s(1-2s)^2\,ds=1/24$.
+
+Let us now confine ourselves to 2 concentric spheres. How large
+can the commutators be? There is a small table worth keeping in
+mind. If $s<t$ are the 2 squared radii and $p$ is the probability
+of the smaller one, the measure $\eta_\tau$ looks as follows, for
+some number $a$.
+\[
+ \begin{array}{c|cc|c}
+ &s&t&\\ \hline
+ s&ps-a&a&ps\\
+ t&a&(1-p)t-a&(1-p)t\\ \hline
+ &ps&(1-p)t&
+ \end{array}
+\]
+The number $a$ is the amount of mass which travels in each direction.
+On paper we can increase it until one of the diagonal entries becomes
+zero. Can we realize the resulting table by actual coordinates?
+For $p=1/2$ the answer is already given by our first 2 matrices.
+
+\begin{thm}\label{shells}
+Let $N\geq2$, $0<s<t\leq1$ and $\mu=p\delta_s+(1-p)\delta_t$ with
+$0<p<1$. Every tracial state with squared radius law $\mu$ satisfies
+\[
+ 0\leq\mathcal E(\tau)\leq 2(t-s)^2\min\{ps,(1-p)t\}.
+\]
+Every value in this interval occurs for an invariant trace if
+$p\leq1/2$, or if $t/s\leq N-1$, or if $t/s=N$.
+\end{thm}
+\begin{proof}
+The mass of $\eta_\tau$ at $(s,t)$ cannot exceed either of the
+corresponding marginal masses. Symmetry gives the upper bound. The
+radial trace gives zero, so by convexity it suffices to attain the
+upper bound. All examples can be averaged by Proposition~\ref{tworadii}.
+
+For $p\leq1/2$ use our initial matrices with weight $2p$, and a scalar
+point of squared radius $t$ with weight $1-2p$. The mass at $(s,t)$
+is $ps$, as required. In particular for equal weights the exact range
+of $\mathcal E$ is $[0,s(t-s)^2]$ in every dimension $N\geq2$.
+
+For the other cases, start with the balanced choice $ps=(1-p)t$.
+Suppose first $t/s=a/b$ is rational. Cut $[0,a]$ into $a$ intervals
+of length one and, separately, into $b$ intervals of length $a/b$.
+Here is the construction for $a=3,b=2,N=3$.
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\foreach \x/\y/\c in {0/1/sea,1/1.5/wine,1.5/2/ochre,2/3/sea}{
+ \fill[\c!30] (\x,0) rectangle (\y,.53);
+ \node[\c] at ({(\x+\y)/2},.265) {\small$\pgfmathparse{\y-\x}\pgfmathprintnumber{\pgfmathresult}$};}
+\draw[ink] (0,.53)--(3,.53) (0,0)--(3,0);
+\foreach \x in {0,1,2,3}\draw[ink] (\x,.53)--(\x,.72);
+\foreach \x in {0,1.5,3}\draw[ink] (\x,0)--(\x,-.19);
+\begin{scope}[shift={(4.2,.26)}]
+\draw[sea,very thick] (0,.61)--(.5,-.61) (2,.61)--(1.5,-.61);
+\draw[wine,very thick] (1,.61)--(.5,-.61);
+\draw[ochre,very thick] (1,.61)--(1.5,-.61);
+\foreach \x in {0,1,2}\fill[ink] (\x,.61) circle (2pt);
+\foreach \x in {.5,1.5}\fill[ink] (\x,-.61) circle (2pt);
+\node[right] at (2.2,.61) {$s$};
+\node[right] at (2.2,-.61) {$t$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Take one vertex for each interval. For each overlap of positive length
+$l$ draw an edge of weight $\sqrt{sl}$ between the 2 vertices. Color
+the overlaps in order, cycling through $N$ colors. At any vertex the
+overlaps are consecutive. A short interval meets at most 2 long ones
+in positive length. A long one meets at most $N$ short ones if its
+length is at most $N-1$, and exactly $N$ if its length equals $N$.
+Thus edges of the same color have no common endpoint.
+
+Use the weighted adjacency matrices of the colors as our coordinates.
+Their squares are diagonal. The sum has value $s$ at each short vertex
+and $t$ at each long one. The normalized trace gives $p=a/(a+b)$
+and all of $\eta_\tau$ is off the diagonal, as desired. Irrational
+ratios below $N-1$ follow by approximation from below with $s$ fixed,
+taking a weak-$*$ limit point of the states. Finally mixing a balanced
+example with evaluation on either sphere gives any desired $p$,
+and still uses up the smaller of the 2 marginal masses.
+\end{proof}
+
+For example take $s=1/2,t=1$ and $p=2/3$. In the free disk the
+maximum is $1/6$. We need only the $2$ edges of a star, with
+\[
+ A_1=\frac1{\sqrt2}\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},
+ \qquad
+ A_2=\frac1{\sqrt2}\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix}.
+\]
+The center of the star has squared radius $1$, and both leaves have
+squared radius $1/2$. The couplings of Theorem~\ref{couple}
+can only give $\mathcal E\leq1/12$ here, since
+$\pi(\{(s,t)\})\leq1/3$. So our first construction misses some volumes.
+
+We can ask a more precise question. Suppose we have measured the
+whole of $\eta_\tau$ as well as $\mu$. Do we know the trace now?
+
+\begin{prop}
+For $N\geq2$ and $\mu=(\delta_s+\delta_t)/2$ with $0<s<t\leq1$,
+even after fixing $\eta_\tau$ the set of invariant traces can be
+infinite dimensional.
+\end{prop}
+\begin{proof}
+Go back to our first $2$ matrices, replacing $m$ everywhere by a
+number $u\in[0,s]$. Average the normalized trace over rotations and
+then integrate in $u$ against any probability law $\lambda$. The
+mass of $\eta_\tau$ at $(s,t)$ is $\int u\,d\lambda(u)/2$. Since
+the marginals are fixed, this mean determines the entire measure.
+
+To recover $\lambda$ put $P=(t-Q)/(t-s)$ and consider
+\[
+ F=P\left(\sum_i x_i(1-P)x_i\right)P .
+\]
+This element is fixed by rotations. On our $2$ matrices $P$ is the
+first diagonal matrix unit and $F=uP$. Thus
+$2\tau(F^k)=\int u^k\,d\lambda(u)$ for $k\geq1$, recovering the law.
+Already the uniform measures on the pairs $\{v,s-v\}$ with $0<v<s/2$
+have the same mean and disjoint supports. They give an infinite
+affinely independent family of traces.
+\end{proof}
+
+\section{What do rotations leave fixed?}\label{fixed}
+
+Let us put a few more instruments on the ball. We already have $Q$,
+and from any invariant polynomial $b$ we can make another one by putting
+a pair of equal letters around it and summing. Write
+\[
+ \Phi(b)=\sum_{i=1}^N x_i b x_i .
+\]
+Indeed applying the rotation $\alpha$ to this expression gives
+$\sum_{ijk}v_{ij}v_{ik}\otimes x_j b x_k=1\otimes\Phi(b)$.
+We can also multiply any 2 of our invariants. Beginning with $1$ we
+obtain $Q=\Phi(1)$ in degree $2$, then $Q^2$ and $\Phi(Q)$ in degree
+$4$. The difference between the latter 2 can be quite substantial.
+
+For instance, take $A_1,A_2$ as in Section~\ref{couplings} with
+$0<s<t$. On the first basis vector $Q^2$ has value $s^2$, whereas
+$\Phi(Q)$ has value $st$. The latter remembers that the first
+coordinate took us to the other line and back.
+In degree $6$ we can make the following $5$ polynomials.
+\begin{center}
+\begin{tikzpicture}[x=.395cm,y=.395cm]
+\foreach \p/\lab in {0/{Q^3},7.3/{Q\Phi(Q)},14.6/{\Phi(Q)Q},21.9/{\Phi(Q^2)},29.2/{\Phi^2(Q)}}{
+\begin{scope}[shift={(\p,0)}]
+ \node[below] at (2.5,-.35) {$\lab$};
+ \foreach \k in {0,...,5} \fill[ink] (\k,0) circle (.085);
+\end{scope}}
+\foreach \r/\s in {0/1,2/1,4/1,7.3/1,10.3/1,15.6/1,18.6/1,22.9/1,24.9/1,31.2/1}
+ \draw[sea,thick] (\r,0) arc(180:0:\s/2);
+\foreach \r in {9.3,14.6,30.2}
+ \draw[ochre,thick] (\r,0) arc(180:0:1.5);
+\foreach \r in {21.9,29.2}
+ \draw[wine,thick] (\r,0) arc(180:0:2.5);
+\end{tikzpicture}
+\end{center}
+To read a picture, put the same letter at the 2 ends of each string,
+multiply from left to right and sum independently over the strings.
+For example the fourth picture instructs us to take
+\[
+ \sum_{i,j,k}x_i x_j x_j x_k x_k x_i=\sum_i x_iQ^2x_i .
+\]
+On a sphere of squared radius $s$ all $5$ pictures give $s^3$.
+For the projected disk even their integrals can differ. The first
+picture integrates to $1/5$, while the second integrates to $13/70$,
+by the mixed moment calculation of Section~\ref{couplings}. The
+third has the same integral as the second, by traciality.
+
+The pictures suggest 2 questions. Have we missed any invariants?
+And have we perhaps counted some twice?
+
+Recall the integration formula for $O_M^+$, with $M\geq2$, from
+\cite{int}. Denote by $NC_2(n)$ the pairings of $n$ ordered points
+which can be drawn above the line without crossings. Write
+$\delta_\pi(I)=1$ when the indices of $I=(i_1,\ldots,i_n)$ agree along
+each string of $\pi$, and $0$ otherwise. On this set of pairings put
+\[
+ G_M(\pi,\sigma)=M^{|\pi\vee\sigma|}.
+\]
+The exponent counts the connected components obtained by drawing
+one pairing above the line and one below. In other words the join is
+taken among all partitions. The rule is
+\[
+ h(u_{i_1j_1}\ldots u_{i_nj_n})=
+ \sum_{\pi,\sigma\in NC_2(n)}
+ \delta_\pi(I)G_M^{-1}(\pi,\sigma)\delta_\sigma(J).
+\]
+For odd $n$ the sum is empty. The reason for the inverse is that
+averaging $u^{\otimes n}$ gives the orthogonal projection onto its
+fixed vectors. The vectors with entries $\delta_\pi(I)$ form a basis
+of this space and their Gram matrix is $G_M$.
+
+As a check, in degree $4$ we have
+\[
+ G_M=\begin{pmatrix}M^2&M\\M&M^2\end{pmatrix},\qquad
+ G_M^{-1}=\frac1{M^2-1}\begin{pmatrix}1&-1/M\\-1/M&1\end{pmatrix}.
+\]
+For a single row we add down the columns. Each sum gives
+$1/(M(M+1))$, so the fourth moment of one coordinate is twice
+this number. This also explains why the 2 ways of drawing a pair
+of strings enter with equal weights.
+
+On the universal ball we can read the answer to both questions
+straight from the fixed vectors, since words are linearly independent.
+A little care is necessary on the projected ball. In passing to the
+reduced algebra we have divided out a whole ideal. What happened
+to our polynomials?
+
+\begin{prop}\label{algebraic}
+For $1\leq N<M$ the first $N$ coordinates of the reduced free sphere
+in $M$ coordinates satisfy no nonzero polynomial relation in
+self-adjoint variables.
+\end{prop}
+\begin{proof}
+First work on the universal sphere. If a polynomial $p$ satisfies
+$h_M(p^*p)=0$, apply the rotation of the full sphere, denoted by $\beta$.
+Averaging gives
+\[
+ (h\otimes id)\beta(p^*p)=h_M(p^*p)1=0
+\]
+by uniqueness of the invariant state, or by removing innermost
+pairs. Write $\beta(p)=\sum_s a_s\otimes b_s$ with the $a_s$ orthonormal
+for $h$. This is possible since the Haar inner product on the
+polynomial Hopf algebra is nondegenerate \cite{wor}. Thus
+$\sum_s b_s^*b_s=0$ in the universal sphere. All the $b_s$ vanish.
+Evaluating the rotation at the identity gives $p=0$ there as well.
+
+When $p$ uses only $N$ coordinates, every matrix point of the ball
+can be inserted into this identity. Complete it by a positive square
+root and as many zeros as necessary. Proposition~\ref{finitepoints}
+now says that all coefficients of $p$ vanish.
+\end{proof}
+Thus a polynomial can detect the presence of a relation even after
+the change of norm. Continuous functions have much more latitude.
+
+\begin{thm}
+For $N\geq2$, on either the universal ball or any projected ball,
+the invariant polynomials have a basis indexed by noncrossing pairings.
+As an algebra they are freely generated by the pictures in
+which the first point is joined to the last.
+\end{thm}
+\begin{proof}
+The homogeneous part of degree $n$ is identified with the tensor
+power $(\mathbb C^N)^{\otimes n}$ by sending the elementary tensors to
+words. This uses Propositions~\ref{finitepoints} and \ref{algebraic}.
+The rotations preserve the degree and their fixed tensors give exactly
+the asserted basis. Multiplication places pictures side by side.
+Cutting after the partner of the first point, then repeating on what
+remains, factors each picture uniquely into the stated generators.
+\end{proof}
+For instance $Q\Phi(Q)$ and $\Phi(Q)Q$ are distinct, even with just
+$2$ coordinates and just one more coordinate hidden. Thus on every
+one of these projected balls the algebra of invariants is already
+noncommutative in a very concrete way. One can ask what happens on
+taking the von Neumann algebra closure, a question studied in
+\cite{aspects,zoo}.
+
+We can read the same pictures in the opposite direction. On the
+sphere an innermost pair is equal to one, so every picture evaluates
+to one. Between the ball and the sphere lies the operation of summing
+a pair over only some of the coordinates. This is what makes the
+calculation of the radius interesting.
+
+\section{Where is the volume?}\label{radiallaw}
+
+We return to the projected ball. In order to find the law of $Q$ we
+have to integrate words made up of adjacent pairs. We have
+\[
+ Q^m=\sum_{i_1,\ldots,i_m=1}^Nx_{i_1}x_{i_1}x_{i_2}x_{i_2}
+                  \ldots x_{i_m}x_{i_m}.
+\]
+Suppose we contract 2 neighbors, that is, we set their indices equal
+and erase the 2 letters. Contracting within a pair costs us a factor
+$N$. Contracting across a gap between pairs fuses them into one pair,
+with no factor. Here are the 2 operations on the word $iijj$.
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\a/\lab in {0/0/{$N\sum_j x_j^2$},7/1/{$\sum_i x_i^2$}}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \u/\v in {0/i,1/i,2/j,3/j}{
+  \node at (\u*.65,0) {$x_{\v}$};}
+\draw[sea,thick] (0,-.29) arc (180:360:.325) (1.3,-.29) arc (180:360:.325);
+\draw[wine,thick] (\a*.65,.26) arc (180:0:.325);
+\draw[->,ink] (2.43,0)--(3.12,0);
+\node[right] at (3.3,0) {\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Stopping halfway through a pair will give us a recurrence with alternating coefficients.
+
+
+Put $V=\mathbb C^M$ and $\eta=\sum_{a=1}^M e_a\otimes e_a$. Write
+$H_n\subset V^{\otimes n}$ for the common kernel of the adjacent
+contractions, and $f_n$ for its orthogonal projection. We use $H_0=\mathbb C$
+and $H_1=V$. Denote by $C$ contraction on the first 2 legs, and by
+$U$ insertion of $\eta$ on the left. Thus $CU=M$ and $U=C^*$ in
+the appropriate degrees. Put
+\[
+ d_0=1,\quad d_1=M,\quad d_{n+1}=Md_n-d_{n-1},\qquad
+ r_0=0,\quad r_n=d_{n-1}/d_n\quad(n\geq1).
+\]
+Here is the form of the Jones-Wenzl recursion \cite{magic} that we
+need. It allows us to add one letter to the left of a tensor on which
+all contractions vanish.
+
+\begin{lem}\label{jw}
+For $n\geq1$ let $T_n=(1\otimes f_n)U$ on $H_{n-1}$. Then
+\[
+ V\otimes H_n=H_{n+1}\oplus T_nH_{n-1},\qquad
+ T_n^*T_n=r_n^{-1}1,\qquad f_{n+1}w=w-r_nT_nCw
+\]
+for $w\in V\otimes H_n$. The decomposition is orthogonal and both
+summands are invariant under the tensor power of $u$.
+\end{lem}
+\begin{proof}
+On $V\otimes H_n$ the contraction $C$ takes values in $H_{n-1}$.
+Its kernel is $H_{n+1}$ and its adjoint is $T_n$. For $n=1$ the
+formula is just subtraction of the component along $\eta$. At the
+next steps write $y=\sum_a e_a\otimes y_a\in H_{n-1}$ and use the
+preceding projection formula on the last $n$ legs. We get
+\[
+ T_n y=Uy-r_{n-1}\sum_a e_a\otimes T_{n-1}y_a .
+\]
+The first term contracts to $My$. In the second term contraction
+selects $e_a$ from the cup, leaving $\sum_a f_{n-1}(e_a\otimes y_a)=y$.
+Thus $CT_n=M-r_{n-1}=1/r_n$ as operators on $H_{n-1}$. This proves
+all the projection formulas by induction. Finally cups and caps
+intertwine the tensor powers by orthogonality of $u$, and so do the
+projections built from them.
+\end{proof}
+In particular $\dim H_n=d_n$. Let $p_n$ send each basis string to
+the corresponding word in the sphere coordinates, with $p_0(1)=1$.
+For $z\in H_n$, $p_n(z)$ is a spherical harmonic of degree $n$,
+meaning it is orthogonal to all shorter words. Indeed each noncrossing
+pairing in the integration formula must pair 2 neighbors inside
+the longer string, giving zero.
+
+So much for the sphere in $M$ coordinates. We now come to the choice
+of the $N$ letters which we are allowed to use on the ball.
+
+Start with $z_0=1$. At an even stage we have a single tensor, and at
+an odd stage a family of $N$ tensors. Define the operation $D$ by
+\[
+ (Dz_{2m})^i=e_i\otimes z_{2m},\qquad
+ Dz_{2m+1}=\sum_{i=1}^N e_i\otimes z_{2m+1}^i.
+\]
+At each step put $w_{n+1}=Dz_n$ and $z_{n+1}=f_{n+1}w_{n+1}$, with
+projections and contractions applied to each component when required.
+Thus $z_1^i=e_i$ and $z_2=\sum_{i=1}^N e_i\otimes e_i-(N/M)\eta$.
+
+\begin{lem}\label{cap}
+Put $c_1=N$, $k_1=1$ and define
+\[
+ c_n=\begin{cases}N& n\text{ odd}\\1& n\text{ even}\end{cases}
+           -r_{n-1}c_{n-1},\qquad k_n=1-r_{n-1}k_{n-1}
+\]
+for $n\geq2$. Then $Cw_{n+1}=c_n z_{n-1}$, and
+$p_{n+1}(T_n y)=k_n p_{n-1}(y)$ for $y\in H_{n-1}$ and $n\geq1$.
+\end{lem}
+\begin{proof}
+Both assertions at $n=1$ follow by summation, the second one using
+$\sum_{a=1}^M x_a^2=1$. For the first induction write
+\[
+ Cw_{n+1}=CD^2 z_{n-1}-r_{n-1}c_{n-1}CDT_{n-1}z_{n-2}.
+\]
+For odd $n$ the first term contracts a whole pair, giving $Nz_{n-1}$.
+For even $n$ its $i$-th component is $\sum_a\delta_{ia}z_{n-1}^a=z_{n-1}^i$.
+In the second, contracting the new letter $e_i$ with the first leg of
+the cup selects $e_i$ on its other leg. Thus
+$CDT_{n-1}z_{n-2}=f_{n-1}Dz_{n-2}=z_{n-1}$.
+
+For the other induction write $y=\sum_{a=1}^M e_a\otimes y_a$, with
+$y_a\in H_{n-2}$. Expanding $f_n$ on $e_a\otimes y$ gives
+\[
+ T_n y=Uy-r_{n-1}\sum_{a=1}^M e_a\otimes T_{n-1}y_a .
+\]
+Under $p_{n+1}$ the cup disappears and the sum becomes
+$k_{n-1}\sum_a x_a p_{n-2}(y_a)=k_{n-1}p_{n-1}(y)$, as desired.
+\end{proof}
+Let $P_m=p_{2m}(z_{2m})$ and $Y_m^i=p_{2m+1}(z_{2m+1}^i)$. In degree
+zero and one these are $1$ and $x_i$. Putting $a_0=0$ and $a_n=r_n c_n k_n$
+for $n\geq1$, the projection formula now reads
+\[
+ x_iP_m=Y_m^i+a_{2m}Y_{m-1}^i,\qquad
+ \sum_{i=1}^N x_iY_m^i=P_{m+1}+a_{2m+1}P_m ,
+\]
+where $Y_{-1}^i=0$. Multiplying the first equation on the left by
+$x_i$ and summing eliminates all the odd terms.
+
+Here is the elimination in pictures. Start at level $2m$ and
+multiply by a letter twice. At each step we can add a tensor leg,
+with coefficient one, or contract a pair, with the coefficient
+indicated by the subscript of the starting level.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.67cm]
+\foreach \x/\a/\b/\lab in {0/1/2/{1},3.6/1/0/{a_{2m+1}},7.2/-1/0/{a_{2m}},10.8/-1/-2/{a_{2m}a_{2m-1}}}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[ink!27,dashed] (-.15,0)--(2.15,0);
+ \draw[sea,very thick] (0,0)--(1,\a);
+ \ifnum\a<0 \draw[wine,very thick] (0,0)--(1,\a);\fi
+ \ifnum\b<\a \draw[wine,very thick] (1,\a)--(2,\b);
+ \else\draw[sea,very thick] (1,\a)--(2,\b);\fi
+ \fill[ink] (0,0) circle (1.7pt) (1,\a) circle (1.7pt) (2,\b) circle (1.7pt);
+ \node[below] at (1,-2.14) {$\lab$};
+ \end{scope}}
+\end{tikzpicture}
+
+{\small The 2 middle paths both bring us back to our starting level.}
+\end{center}
+Thus the coefficient of $P_m$ is a sum and that of $P_{m-1}$ a
+product. For example $a_1=N/M$ and $a_2=(M-N)/(M(M+1))$.
+The product $a_1a_2$ is the variance of $Q$. At the bottom level
+we cannot step down, in agreement with the convention $a_0=0$.
+
+To keep the expressions short we use the ratios $r_m$, which we
+can compute by iterating the map $u\to1/(M-u)$ starting at zero.
+The index in the final formulas counts pairs of letters.
+
+\begin{prop}\label{jac}
+Put $u_m=r_m$ and set
+\[
+ E_m=\frac{u_m(1-Nu_m)}{(1+u_m)(2-Mu_m)},\qquad
+ F_m=\frac{N-u_m}{(1+u_m)(M-2u_m)} .
+\]
+The monic orthogonal polynomials for the law of $Q$ satisfy
+\[
+ QP_m=P_{m+1}+(E_m+F_m)P_m+E_m F_{m-1}P_{m-1},
+\]
+with $P_0=1$ and the last term omitted at $m=0$. Moreover $P_m(Q)$
+belongs to the spherical harmonics of degree $2m$.
+\end{prop}
+\begin{proof}
+Elimination gives the recurrence with $a_{2m},a_{2m+1}$ in place
+of $E_m,F_m$. Hence $P_m$ is monic in $Q$ and the earlier pairing
+argument gives orthogonality. To evaluate the coefficients set
+$d_{-1}=0$. Multiplying the recursion for $c_n$ by $d_{n-1}$ gives
+alternating sums. Using
+\[
+ \sum_{l=0}^{m-1}d_{2l}=d_{m-1}^2,\qquad
+ \sum_{l=0}^{m-1}d_{2l+1}=d_{m-1}d_m
+\]
+we obtain
+\[
+ d_{2m-1}c_{2m}=d_{m-1}(d_m-Nd_{m-1}),\qquad
+ d_{2m}c_{2m+1}=d_m(Nd_m-d_{m-1}).
+\]
+The formulas for $k_n$ use $1$ in place of $N$, with $M$ unchanged.
+The sum identities telescope by $d_{2m}=d_m^2-d_{m-1}^2$ and
+$d_{2m-1}=d_{m-1}(2d_m-Md_{m-1})$, both immediate from the
+dimension recurrence. Substitution gives the stated fractions.
+Since $r_{m+1}=1/(M-r_m)$, we have $0<r_m<1/(M-1)$ for $m\geq1$.
+Taking inner products in degrees $m$ and $m-1$ gives
+\[
+ \|P_m\|_2^2=\langle P_m,QP_{m-1}\rangle
+ =\langle QP_m,P_{m-1}\rangle=E_m F_{m-1}\|P_{m-1}\|_2^2 .
+\]
+The factors are positive by the bound on $r_m$, as required.
+\end{proof}
+
+\medskip
+\noindent\textbf{The law of the squared radius.}
+Take the disk obtained by keeping $N=2$ out of $M=4$ coordinates. The expressions
+simplify to $E_m=u_m/(2+2u_m)$ and $F_m=1/(2+2u_m)$. In particular
+the diagonal is constant, which reflects the symmetry $Q\to1-Q$.
+Starting with $u_0=0,u_1=1/4,u_2=4/15$ we get
+\[
+ P_1=Q-\frac12,\qquad P_2=\left(Q-\frac12\right)^2-\frac1{20}.
+\]
+We can go on computing moments this way. In order to see the hole,
+however, it is convenient to identify the polynomials.
+
+For $M>2$ choose $0<t<1$ with $t+t^{-1}=M$ and set $q=t^2$. The
+recurrence for $u_m$ gives $u_m=t(1-q^m)/(1-q^{m+1})$. Let
+\[
+ A=\lim_m F_m=\frac{N-t}{(1-t)(M+2)},\qquad
+ B=\lim_m E_m=\frac{t(j-t)}{(1-t)(M+2)},\qquad \eta=\sqrt{B/A}.
+\]
+The limiting diagonal and off-diagonal are $A+B$ and $\sqrt{AB}$.
+This suggests $Q=A+B+2\sqrt{AB}\,y$. We still have to rule out
+isolated masses. Changing just the first entry can produce one.
+
+For $N=1$ we square a coordinate with support
+$[-2/\sqrt{M+2},2/\sqrt{M+2}]$ by \cite{entry}. Its orthogonal
+polynomials are rescaled Rogers polynomials \cite{magic}. For $j=1$
+we get $[(N-1)/(N+3),1]$ for $Q$ by complementation \cite{magic}.
+For Askey-Wilson and easiness see \cite{easyaw}.
+
+\begin{thm}\label{aw}
+For $M=N+j>2$ the law of $(Q-A-B)/(2\sqrt{AB})$ is the normalized
+Askey-Wilson measure with parameters
+\[
+ (a,b,c,d)=(-\eta,t\eta,t/\eta,-t^2/\eta)
+\]
+and base $q=t^2$. Its support is the whole interval $[-1,1]$.
+\end{thm}
+\begin{proof}
+Use the normalization of Askey and Wilson \cite{aw} as given in
+\cite{dlmf}. With $w=q^m$ their recurrence reads
+\[
+ 2yR_m=\mathcal A_m(R_{m+1}-R_m)+\mathcal C_m(R_{m-1}-R_m)
+                       +(a+a^{-1})R_m .
+\]
+Since $abcd=q^2$, its coefficients are
+\[
+ \begin{aligned}
+ \mathcal A_m&=\frac{(1-abw)(1-acw)(1-adw)(1-qw)}
+ {a(1-qw^2)(1-q^2w^2)},\\
+ \mathcal C_m&=\frac{a(1-w)(1-bcw/q)(1-bdw/q)(1-cdw/q)}
+ {(1-w^2)(1-qw^2)}
+ \end{aligned}
+\]
+with $\mathcal C_0=0$. Substituting our parameters and cancelling gives
+\[
+ \begin{split}
+ -\sqrt{AB}\,\mathcal A_m&=
+ A\frac{(1+t\eta^2w)(1-qw)}{(1-tw)(1+qw)}=F_m,\\
+ -\sqrt{AB}\,\mathcal C_m&=
+ B\frac{(1-w)(1+tw/\eta^2)}{(1-tw)(1+w)}=E_m .
+ \end{split}
+\]
+The last equalities use $u_m=t(1-w)/(1-qw)$. Also
+$A+B+\sqrt{AB}(a+a^{-1})=0$. Thus in the $Q$ variable the diagonal
+is $F_m+E_m$, and the product of the coefficients joining levels
+$m-1,m$ is $F_{m-1}E_m$. Passing to monic polynomials gives exactly
+Proposition~\ref{jac}.
+
+Here $\eta^2=(1-Nt)/(N-t)\in[t^2,1]$. Thus the parameters have modulus
+at most one and no pair product equals one. The orthogonality density
+is positive on $(-1,1)$, with no atoms. This holds by continuity also
+at $a=-1$ or $c=1$, since the numerator cancels the endpoint singularity.
+Compact moments determine the measure.
+\end{proof}
+We can now answer the geometric question about the support.
+\begin{thm}\label{support}
+In the reduced projected ball with $N,j\geq1$ and $M=N+j>2$,
+the spectrum of $Q$ is the interval
+\[
+ \left[\frac{N+1-2\sqrt{(Nj-1)/(M-2)}}{M+2},\
+       \frac{N+1+2\sqrt{(Nj-1)/(M-2)}}{M+2}\right].
+\]
+It contains $0$ exactly when $N=1$ and $1$ exactly when $j=1$.
+For $M=2$ the law of $Q$ is uniform on $[0,1]$.
+\end{thm}
+\begin{proof}
+For $M>2$ we have
+\[
+ A+B=\frac{N+1}{M+2},\qquad AB=\frac{Nj-1}{(M-2)(M+2)^2}.
+\]
+The endpoints in Theorem~\ref{aw} become $(\sqrt A\pm\sqrt B)^2$.
+The smaller one vanishes exactly when $\eta=1$, that is, $N=1$.
+Interchanging the blocks replaces $Q$ by $1-Q$, settling the other
+endpoint. At $M=2$ the formulas of Proposition~\ref{jac} with
+$u_m=m/(m+1)$ give the shifted Legendre polynomials, as in the
+free circle calculation of \cite{int,entry}.
+\end{proof}
+For $N=j=2$ the spectrum is $[1/2-1/\sqrt6,1/2+1/\sqrt6]$.
+So the smallest distance from the origin is about $0.303$ and
+the largest is about $0.953$. The radially filled disk has all
+distances between $0$ and $1$.
+
+Let us draw the densities. The classical and half-liberated laws
+in \cite{magic} have densities $1$ and $6s(1-s)$, with variances
+$1/12$ and $1/20$. Indeed the complex sphere model of \cite{spheres}
+gives in the second case the sum of the first 2 squared moduli of a
+uniform vector in $\mathbb C^4$, hence a $Beta(2,2)$ law.
+For the free sphere we use Theorem~\ref{aw}. Explicitly, with
+$z=e^{i\theta}$, the probability element at $s=1/2+\cos\theta/\sqrt6$
+is proportional to
+\[
+ \left|\prod_{l=0}^\infty \frac{1-q^l z^2}
+ {(1-aq^l z)(1-bq^l z)(1-cq^l z)(1-dq^l z)}\right|^2\,d\theta ,
+ \qquad 0<\theta<\pi .
+\]
+Dividing by $|ds/d\theta|$ and normalizing gives the density in the
+picture. The same product works for any $M>2$ and $N<M$, with
+$s=A+B+2\sqrt{AB}\cos\theta$ and the appropriate parameters.
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=2.05cm]
+\fill[sea!5] (.091752,0) rectangle (.908248,1.76);
+\foreach \x in {0,.25,.5,.75,1} {
+ \draw[ink!20,very thin] (\x,0)--(\x,1.76);}
+\foreach \y in {0.5,1,1.5} {
+ \draw[ink!20,very thin] (0,\y)--(1,\y);
+ \node[left,ink] at (0,\y) {\small $\y$};}
+\draw[ink!75] (0,1.76)--(0,0)--(1,0);
+\foreach \x/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+ \node[below,ink] at (\x,0) {\small $\lab$};
+\draw[ink,densely dashed,thick] (0,1)--(1,1);
+\draw[ochre,line width=1.1pt] (0,0) parabola bend (.5,1.5) (1,0);
+% Free density sampled at theta=k*pi/100, with 18 product factors.
+\draw[sea,line width=1.35pt] plot[smooth] coordinates {
+(0.091752,0.000000) (0.091953,0.098379) (0.092557,0.195664) (0.093564,0.290807) (0.094971,0.382854)
+(0.096778,0.470977) (0.098983,0.554503) (0.101584,0.632921) (0.104578,0.705889) (0.107962,0.773225)
+(0.111733,0.834887) (0.115887,0.890958) (0.120420,0.941621) (0.125328,0.987133) (0.130606,1.027806)
+(0.136248,1.063986) (0.142249,1.096036) (0.148604,1.124325) (0.155305,1.149213) (0.162346,1.171046)
+(0.169720,1.190152) (0.177421,1.206835) (0.185439,1.221374) (0.193768,1.234023) (0.202400,1.245012)
+(0.211325,1.254547) (0.220535,1.262810) (0.230021,1.269964) (0.239773,1.276152) (0.249782,1.281500)
+(0.260038,1.286119) (0.270530,1.290105) (0.281250,1.293543) (0.292185,1.296505) (0.303325,1.299056)
+(0.314659,1.301250) (0.326176,1.303135) (0.337865,1.304753) (0.349714,1.306138) (0.361711,1.307322)
+(0.373844,1.308330) (0.386102,1.309185) (0.398473,1.309905) (0.410943,1.310507) (0.423502,1.311004)
+(0.436136,1.311407) (0.448833,1.311725) (0.461580,1.311966) (0.474366,1.312134) (0.487177,1.312233)
+(0.500000,1.312266) (0.512823,1.312233) (0.525634,1.312134) (0.538420,1.311966) (0.551167,1.311725)
+(0.563864,1.311407) (0.576498,1.311004) (0.589057,1.310507) (0.601527,1.309905) (0.613898,1.309185)
+(0.626156,1.308330) (0.638289,1.307322) (0.650286,1.306138) (0.662135,1.304753) (0.673824,1.303135)
+(0.685341,1.301250) (0.696675,1.299056) (0.707815,1.296505) (0.718750,1.293543) (0.729470,1.290105)
+(0.739962,1.286119) (0.750218,1.281500) (0.760227,1.276152) (0.769979,1.269964) (0.779465,1.262810)
+(0.788675,1.254547) (0.797600,1.245012) (0.806232,1.234023) (0.814561,1.221374) (0.822579,1.206835)
+(0.830280,1.190152) (0.837654,1.171046) (0.844695,1.149213) (0.851396,1.124325) (0.857751,1.096036)
+(0.863752,1.063986) (0.869394,1.027806) (0.874672,0.987133) (0.879580,0.941621) (0.884113,0.890958)
+(0.888267,0.834887) (0.892038,0.773225) (0.895422,0.705889) (0.898416,0.632921) (0.901017,0.554503)
+(0.903222,0.470977) (0.905029,0.382854) (0.906436,0.290807) (0.907443,0.195664) (0.908047,0.098379)
+(0.908248,0.000000)
+};
+\foreach \x in {.091752,.908248}{
+ \draw[wine,densely dotted] (\x,0)--(\x,1.76);
+ \fill[wine] (\x,0) circle (1.3pt);}
+\draw[ink,densely dashed,thick] (1.035,1.26)--(1.104,1.26);
+\node[right] at (1.11,1.26) {\small Classical};
+\draw[ochre,line width=1.1pt] (1.035,.9)--(1.104,.9);
+\node[right] at (1.11,.9) {\small Half-liberated};
+\draw[sea,line width=1.35pt] (1.035,.54)--(1.104,.54);
+\node[right] at (1.11,.54) {\small Free};
+\end{tikzpicture}
+
+{\small The density of $Q=x_1^2+x_2^2$ after keeping $2$ of $4$ coordinates.}
+\end{center}
+The last 2 curves have the same first 3 moments, namely $1/2,3/10,1/5$.
+Their fourth moments, from the beta integral and Proposition~\ref{jac},
+are $1/7$ and $27/190$. The difference is only $1/1330$, despite the
+visible gaps at the ends.
+
+The density at an edge can be read directly from the product.
+If $N,j>1$, all parameters have modulus strictly less than one.
+The numerator has a double zero in $\theta$ at each end and the
+change of variables removes one power. Thus in the $Q$ variable
+the density vanishes as the square root of the distance to the edge.
+For $N=1$ we have $a=-1$, cancelling the double zero at $\theta=\pi$.
+The density then grows like $1/\sqrt Q$ at zero. Similarly $j=1$
+gives a density of order $1/\sqrt{1-Q}$ at one.
+
+The division by the radius in \cite{magic} for $j=1$ now works for every $j$. For $N\geq2$ in the reduced projected ball, $y_i=x_iQ^{-1/2}$
+satisfies $\sum_i y_i^*y_i=1$. The order matters here, since
+$y_i\sqrt Q=\sqrt Q\,y_i^*$ and $y_i$ need not be self-adjoint.
+
+\section{From a row to a rectangle}\label{corners}
+
+Take a free orthogonal matrix of size $M$. With a pencil, mark off
+a piece of its first row. Square the entries there and add them up.
+This is the squared radius of a projected ball. Now move the pencil
+down a few rows. What law do we get?
+\begin{center}
+\begin{tikzpicture}[x=.375cm,y=.375cm]
+\foreach \x/\l/\p/\name in {0/1/5/{A radius},14/3/5/{A rectangle},28/5/3/{Its transpose}}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[sea!13] (0,0) rectangle (\p,-\l);
+ \foreach \i in {0,...,7}{
+  \foreach \j in {0,...,7}{
+   \ifnum\i<\l
+    \ifnum\j<\p \fill[sea] (\j+.5,-\i-.5) circle (.17);
+    \else \fill[ink!34] (\j+.5,-\i-.5) circle (.10);\fi
+   \else \fill[ink!34] (\j+.5,-\i-.5) circle (.10);\fi
+  }}
+ \draw[wine,thick] (0,0) rectangle (\p,-\l);
+ \draw[ink] (.3,.2)--(-.2,.2)--(-.2,-8.2)--(.3,-8.2)
+          (7.7,.2)--(8.2,.2)--(8.2,-8.2)--(7.7,-8.2);
+ \node[below] at (4,-8.6) {\small\name};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+For $1\leq L,N<M$ put
+\[
+ Z=\sum_{a=1}^L\sum_{i=1}^N u_{ai}^2 .
+\]
+By transposition the answer must be symmetric in $L,N$. The notation
+$u_k=r_k$ for a number in the recurrence could cause some confusion
+here, so we use $r_k$ throughout this calculation.
+
+\begin{prop}\label{rect}
+The monic orthogonal polynomials for $Z$ satisfy
+\[
+ ZP_k=P_{k+1}+(E_k+F_k)P_k+E_k F_{k-1}P_{k-1},
+\]
+where $P_{-1}=0$, $P_0=1$, the last term is absent at $k=0$ and,
+with $v=r_k$, the coefficients are
+\[
+ E_k=\frac{v(1-Lv)(1-Nv)}{(1-v^2)(2-Mv)},\qquad
+ F_k=\frac{(L-v)(N-v)}{(1-v^2)(M-2v)} .
+\]
+In particular the first row is recovered by cancellation at $L=1$.
+\end{prop}
+\begin{proof}
+For tensors of length $n$ write the matrix coefficient
+\[
+ [w,z]_n=\sum_{I,J}\overline{w_I}\,u_{i_1j_1}\ldots u_{i_nj_n}z_J .
+\]
+We use the same tensors on both sides, with $L$ letters on the left
+and $N$ letters on the right. With the notation of Lemma~\ref{cap} put
+\[
+ P_k=[z_{2k}(L),z_{2k}(N)]_{2k},\qquad
+ Y_k^{ai}=[z_{2k+1}^a(L),z_{2k+1}^i(N)]_{2k+1}.
+\]
+Multiplication on the left by $u_{ai}$ prepends $e_a$ to the first
+tensor and $e_i$ to the second. On returning from odd to even degree
+we sum over both indices. In either case we have applied the operation
+$D$ on each side.
+
+To project the resulting coefficient, split both tensors by
+Lemma~\ref{jw}. The mixed terms vanish since the 2 summands are
+orthogonal and invariant. The term in which both degrees go down uses
+\[
+ [T_n w,T_n z]_{n+1}=r_n^{-1}[w,z]_{n-1},
+\]
+because $T_n$ intertwines the tensor powers and $T_n^*T_n=r_n^{-1}1$.
+Hence the coefficient of this term is
+$r_n^2 c_n(L)c_n(N)/r_n$. Put $a_n=r_n c_n(L)c_n(N)$ and $a_0=0$.
+With negative subscripts interpreted as zero we obtain
+\[
+ u_{ai}P_k=Y_k^{ai}+a_{2k}Y_{k-1}^{ai},\qquad
+ \sum_{a,i}u_{ai}Y_k^{ai}=P_{k+1}+a_{2k+1}P_k .
+\]
+Eliminating the odd terms gives the desired recurrence, since the
+formulas in the proof of Proposition~\ref{jac} give $a_{2k}=E_k$ and
+$a_{2k+1}=F_k$. Each $P_k$ is now monic in $Z$. In integrating against
+a shorter word, an innermost pair on the longer tensor gives zero.
+This proves orthogonality, and the factors in the norm recurrence
+are again positive.
+\end{proof}
+Let us see what we have bought with the second tensor. Take $D$ cards
+and shuffle them. We count the cards among the first $p$ which land
+in the first $m$ positions. For a uniform permutation the probability
+of getting $k$ is
+\[
+ \frac{\binom mk\binom{D-m}{p-k}}{\binom Dp}.
+\]
+Indeed we are choosing a set of $p$ places, $k$ of them in the marked
+part. Equivalently we add the entries in a rectangle of the permutation
+matrix. Squaring these entries would make no difference.
+
+We now allow the entries to be projections. Let $v$ be the fundamental
+matrix of $S_D^+$, the universal matrix of projections with each row
+and column adding up to one. The law under Haar integration of
+\[
+ H=\sum_{a=1}^m\sum_{i=1}^p v_{ai}
+\]
+is the free hypergeometric law \cite{bbc}. Already the mean $mp/D$
+suggests taking $D=M^2$, $m=ML$, $p=MN$ and comparing $H$ with
+$MZ$. The factor $M$ occurs because each square has mean $1/M$.
+The surprise is that this comparison works for all the moments, even
+when $\sqrt D$ is irrational.
+
+\begin{lem}\label{continuation}
+For $D\geq4$ the moments of $H$ are obtained by computing the moments
+of $MZ$ by Proposition~\ref{rect} and substituting
+\[
+ M=\sqrt D,\qquad L=m/M,\qquad N=p/M .
+\]
+This substitution concerns the numbers in the recurrence.
+\end{lem}
+\begin{proof}
+For $D\geq4$ the integration formula for the magic unitary gives
+\[
+ h(H^k)=\sum_{\pi,\sigma\in NC(k)}
+ m^{|\pi|}p^{|\sigma|}G_D^{-1}(\pi,\sigma),\qquad
+ G_D(\pi,\sigma)=D^{|\pi\vee\sigma|},
+\]
+where $NC(k)$ denotes all noncrossing partitions. Each row block gives
+$m$ choices and each column block gives $p$. For integer $M,L,N$ in
+the range of Proposition~\ref{rect}, the rectangle identity of
+\cite{bbc,lil} gives precisely $h(H^k)=M^kh(Z^k)$.
+
+To see the factors, replace a partition $\pi$ by the pairing
+$\widehat\pi$ on $2k$ points which runs around its blocks. Double
+each point and join the right leg to the left leg of the next point
+of its block in cyclic order. This bijection gives
+\[
+ |\widehat\pi\vee\widehat\sigma|=
+ k+2|\pi\vee\sigma|-|\pi|-|\sigma|.
+\]
+Indeed draw the blocks above and below the line as vertices joined
+by $k$ edges, one per point. The boundary curves of a thin neighborhood
+give the left hand side. Euler's formula on each planar component gives
+the right hand side. Thus the pairing Gram matrix is $M^k$ times
+$G_{M^2}$ multiplied on both sides by the diagonal $M^{-|\pi|}$.
+On inversion the diagonal factors become $M^{|\pi|}$. Summing the
+doubled indices in the rectangle gives $L^{|\pi|}N^{|\sigma|}$,
+as required.
+
+For fixed $k$ both computations are rational in $M,L,N$. On the
+orthogonal side we simply expand the $k$-th power in the monic basis
+and read the coefficient of $P_0$. Clear denominators. For any fixed
+positive integers $L,N$ the resulting polynomial in $M$ vanishes for
+all integers $M>\max(L,N)$. Its coefficients then vanish for all
+positive integers $L,N$, hence identically. The denominators in
+Proposition~\ref{rect} stay nonzero for real $M\geq2$, since
+$r_k<1$ and $Mr_k<2$ by the recursion. This proves the substitution.
+\end{proof}
+For instance the diagonal at level zero and the first product below
+the diagonal give
+\[
+ h(H)=\frac{mp}{D},\qquad
+ \operatorname{Var}(H)=\frac{mp(D-m)(D-p)}{D^2(D-1)} .
+\]
+In the variance the 2 factors $D-m,D-p$ reflect the fact that
+all randomness disappears as soon as the rectangle touches the
+opposite edge in either direction. These are exactly the classical answers. In fact the first $3$ moments
+agree, since crossings require at least $4$ points.
+
+Complementing the rows replaces $H$ by $p-H$ in law, and complementing
+the columns replaces it by $m-H$. Thus we can suppose $m,p\leq D/2$.
+Empty rectangles give zero and with just one row or column $H$ is a
+projection of trace $mp/D$. At $D=4$ the remaining case $m=p=2$ gives
+twice the uniform variable of Theorem~\ref{support}. For $D\leq3$ the
+group is classical. We are left with the following result.
+
+\begin{thm}\label{hypergeom}
+Let $D>4$ and $2\leq m,p\leq D/2$. Use $M,L,N$ of
+Lemma~\ref{continuation}, $t+t^{-1}=M$, $0<t<1$, $q=t^2$ and set
+\[
+ g=\sqrt{\frac{1-Lt}{L-t}},\quad \eta=\sqrt{\frac{1-Nt}{N-t}},
+ \quad A=\frac{t(L-t)(N-t)}{(1-t^2)^2},\quad B=Ag^2\eta^2 .
+\]
+Then $H$ has the law of $M(A+B+2\sqrt{AB}\,y)$, where $y$ has the
+Askey-Wilson law of base $q$ with parameters
+\[
+ (a,b,c,d)=(-g\eta,tg/\eta,t\eta/g,-q/(g\eta)).
+\]
+The continuous part has support $[c_0-r,c_0+r]$ with
+\[
+ c_0=1+\frac{(m-2)(p-2)}{D-4},\qquad
+ r=\frac2{D-4}\sqrt{\frac{(m(D-m)-D)(p(D-p)-D)}D}.
+\]
+The only possible atom is at zero, with mass $\max(1-mp/D,0)$.
+\end{thm}
+\begin{proof}
+With $w=q^k$ substitute $r_k=t(1-w)/(1-qw)$ in Proposition~\ref{rect}.
+The factors become
+\[
+ \frac{F_k}A=\frac{(1+tg^2w)(1+t\eta^2w)(1-qw)^2}{(1-qw^2)(1-q^2w^2)},
+ \qquad
+ \frac{E_k}B=\frac{(1-w)^2(1+tw/g^2)(1+tw/\eta^2)}{(1-w^2)(1-qw^2)}
+\]
+with $E_0=0$. Since $abcd=q^2$ these are exactly the factors giving
+$F_k=-\sqrt{AB}\,\mathcal A_k$ and $E_k=-\sqrt{AB}\,\mathcal C_k$
+in the proof of Theorem~\ref{aw}. Again
+$A+B+\sqrt{AB}(a+a^{-1})=0$. This identifies all the moments by
+Lemma~\ref{continuation}.
+
+There is a small difference this time. From $2/M\leq L,N\leq M/2$
+we get $t\leq g^2,\eta^2\leq1/t$. Thus $b,c\leq1$, $|d|\leq t$ and
+$|qa|\leq t$. The positive pair products $ad,bc$ are both $q$.
+Only $a$ can have absolute value bigger than one. This happens
+exactly when $LN<1$, by multiplying out the inequality $g^2\eta^2>1$.
+
+The orthogonality measure \cite{bryc} has a positive
+density on $(-1,1)$, with just one extra mass when $a<-1$.
+Its location $(a+a^{-1})/2$ becomes zero in the $H$ variable.
+Writing $(z_1,\ldots,z_l;q)_\infty=\prod_{i=1}^l\prod_{n\geq0}(1-z_iq^n)$,
+the weight in that case is
+\[
+ \frac{(a^{-2},bc,bd,cd;q)_\infty}{(b/a,c/a,d/a,abcd;q)_\infty}
+ =\frac{(g^2\eta^2-1)(1-q)}{(g^2+t)(\eta^2+t)}
+ =1-LN .
+\]
+Indeed each product cancels against a product shifted by one step.
+The last equality uses $L=(1+tg^2)/(g^2+t)$ and its analogue for $N$.
+
+Finally put $\lambda=Mt$, $\mu=M/t$. Then $\lambda+\mu=\lambda\mu=D$
+and
+\[
+ MA=\frac{(m-\lambda)(p-\lambda)}{\lambda(D-4)},\qquad
+ MB=\frac{(m-\mu)(p-\mu)}{\mu(D-4)} .
+\]
+Taking the sum and twice the geometric mean gives the stated center
+and half-length. Compact support gives uniqueness.
+\end{proof}
+At $D=n^2$, $m=p=n$ we recover $c=r=2n/(n+2)$ and no atom
+\cite{lil}. Now fix $D=16$, $m=2$ and add columns. The segments
+give the continuous supports. Each dot has area proportional to
+the mass at zero.
+\begin{center}
+\begin{tikzpicture}[x=4.8cm,y=.82cm]
+\foreach \x/\n in {0/0,.5/{1/2},1/1,1.5/{3/2},2/2}{
+ \draw[ink!19] (\x,.5)--(\x,3.55);
+ \node[below] at (\x,.48) {\small $\n$};}
+\foreach \y/\p/\r/\w in {3/2/.5/{3/4},2/4/.81649658/{1/2},1/8/1/{0}}{
+ \node[left,ink] at (-.14,\y) {$p=\p$};
+ \draw[sea,line width=2.8pt] (1-\r,\y)--(1+\r,\y);
+ \node[right,wine] at (2.1,\y) {\small $\w$};}
+\fill[wine] (0,3) circle (4.899pt);
+\fill[wine] (0,2) circle (4pt);
+\end{tikzpicture}
+\end{center}
+In the last line the rectangle represents a sum of $16$ projections,
+each of trace $1/16$. This is just when the atom disappears. The
+continuous spectrum reaches the origin at precisely the same moment.
+
+\section{The same radius elsewhere}\label{elsewhere}
+
+Put a lamp above a plane and look at the shadow of a unit segment.
+If the segment points along the plane we see its whole length, and if
+it points along the normal we see just a point. More generally, for a
+plane $E$ through the origin and a unit vector $\xi$ the squared length
+of the orthogonal projection is
+\[
+ \|p\xi\|^2=\xi^*p\xi,\qquad p=\text{projection onto }E.
+\]
+We can fix $E$ and turn the segment, or fix the segment and turn $E$.
+With the usual uniform rotations we obtain the same answer.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\ang/\s in {0/90/0,4.6/45/{1/2},9.2/0/1}{
+  \begin{scope}[shift={(\x,0)}]
+    \fill[sea!12] (-.45,-.22)--(2.12,-.22)--(2.62,.22)--(.05,.22)--cycle;
+    \draw[ink!40] (0,0)--(2.5,0);
+    \coordinate (u) at (\ang:1.9);
+    \coordinate (v) at ({1.9*cos(\ang)},0);
+    \draw[densely dashed,ink!65] (u)--(v);
+    \draw[ink,->,thick] (0,0)--(u);
+    \draw[sea,line width=2pt] (0,0)--(v);
+    \fill[wine] (v) circle (.052);
+    \fill[ink] (u) circle (.045);
+    \node[below] at (1,-.38) {$Q=\s$};
+  \end{scope}}
+\end{tikzpicture}
+
+{\small The shadow has length $\sqrt Q$. In the middle the segment makes an angle
+of $45^\circ$ with the plane.}
+\end{center}
+What if the rotations are free? Write $M=N+j$ with $N,j\geq1$ and
+take the fundamental matrix $u$ of $O_M^+$. Rotating the projection
+onto the first $N$ axes gives
+\[
+ p=u^t\,diag(1_N,0_j)\,u,\qquad
+ p_{ab}=\sum_{i=1}^N u_{ia}u_{ib}.
+\]
+We have $p=p^*=p^2$ and $\sum_a p_{aa}=N$. The entries generate the
+free Grassmannian algebra in the orbit realization of \cite{italian}.
+We have to say where we generate this algebra. Inside the universal
+algebra of $O_M^+$ we can evaluate $u$ at any real orthogonal matrix.
+In particular each of our 3 pictures occurs, and $p_{11}$ has spectrum
+$[0,1]$. Inside the reduced algebra we use the norm coming from the
+Haar trace. We will see that even the possibility of evaluating at a
+single plane depends on this choice.
+
+By \cite{italian} the law of $p_{11}$ is the law of $Q$.
+Real orthogonal rotations
+will move the first basis vector to any point of the real sphere.
+But if we try to diagonalize a numerical Hermitian matrix, we must
+allow complex vectors. Can we turn the segment in all these directions
+too? As a test take $\xi=(e_1+i e_2)/\sqrt2$. Then
+\[
+ \xi^*p\xi=\frac{p_{11}+p_{22}}2+\frac i2(p_{12}-p_{21}).
+\]
+The last term is a sum of commutators, and there is no reason to
+drop it. In fact it is just what we need to preserve the law.
+
+\begin{prop}
+In the reduced Grassmannian algebra, for every unit vector
+$\xi\in\mathbb C^M$ the element
+\[
+ \xi^*p\xi=\sum_{a,b}\bar\xi_a p_{ab}\xi_b
+\]
+has the law of $Q$ under $\tau_{N,j}$. For $M>2$ its spectrum is
+the interval of Theorem~\ref{support}.
+\end{prop}
+\begin{proof}
+For $\xi=e_1$ we have $p_{11}=\sum_{i=1}^N u_{i1}^2$. The antipode
+$u_{ia}\to u_{ai}$ preserves the Haar trace. It reverses products,
+which does no harm when taking powers of a single element. Thus we
+recover exactly the law of the first $N$ squares in a row, summed
+together. Faithfulness of the reduced trace gives the spectral assertion.
+
+Real rotations take care of all real unit vectors. For a complex
+direction we take $V\in U_M$ and form the $2$ by $2$ matrices
+\[
+ v_{ab}=\begin{pmatrix}0&\bar V_{ab}\\ V_{ab}&0\end{pmatrix}.
+\]
+Each entry is self-adjoint, and the 2 unitarity equations for $V$
+give $v^tv=vv^t=1$. Thus we have a representation $\rho$ of the
+universal algebra of $O_M^+$ sending $u_{ab}$ to $v_{ab}$.
+
+On polynomials consider right translation $\beta=(id\otimes\rho)\Delta$.
+It sends $u$ to $uv$, the factors being in separate tensor legs.
+Writing $h$ for the Haar trace and $tr$ for normalized matrix trace,
+we have $(h\otimes tr)\beta=h$. In particular
+\[
+ \|\beta(b)\|=\lim_{k\to\infty}
+ \big((h\otimes tr)\beta((b^*b)^k)\big)^{1/(2k)}
+ =\|b\|
+\]
+with reduced norms on the group leg, by faithfulness. This is why
+we can translate in the reduced algebra even though the matrices $v_{ab}$
+were constructed using the universal one.
+
+Now $p$ goes to $v^t p v$. Grouping the 2 matrix coordinates together
+gives the particularly simple formula
+\[
+ \beta(p)=
+ \begin{pmatrix}V^*pV&0\\0&V^t p\bar V\end{pmatrix}.
+\]
+Each diagonal block preserves the Haar trace by $(h\otimes id)\beta(b)=h(b)1$.
+In particular $p\to V^*pV$ gives a trace-preserving endomorphism
+of the reduced Grassmannian algebra, with inverse obtained from $V^*$.
+Taking $\xi$ as the first column of $V$ proves the result.
+\end{proof}
+For rank or corank one, \cite{italian} already rules out the coordinate
+characters. Now a character can send the entries of $p$ to complex
+numbers. This is just where we need the complex directions.
+
+\begin{cor}
+For $1\leq N<M$ and $M\geq3$, the reduced free Grassmannian algebra
+has no characters.
+\end{cor}
+\begin{proof}
+A character would give a Hermitian projection $P$ of rank $N$ on
+$\mathbb C^M$, since $\sum_a p_{aa}=N$. Taking $\xi$ successively
+in its kernel and its range would put both $0$ and $1$ in the common
+spectrum of the preceding proposition. Theorem~\ref{support} excludes this.
+\end{proof}
+In our example $N=j=2$ this says that every unit segment, in any
+fixed complex direction, has a shadow with length between $0.303$
+and $0.953$, up to rounding. These are precisely the 2 extreme radii
+of the projected free disk.
+
+\medskip
+Let us now make the ball itself complex. In the definition of
+\cite{zoo} we have $N$ generators $z_i$ subject to
+\[
+ Q_1=\sum_i z_i^*z_i\leq1,\qquad Q_2=\sum_i z_i z_i^*\leq1 .
+\]
+These are the squared lengths of a column and a row. Setting both
+equal to one gives the complex free sphere. Can we complete a ball
+point by adding a height? A single extra coordinate $w$ would have
+to satisfy
+\[
+ w^*w=1-Q_1,\qquad ww^*=1-Q_2 .
+\]
+By singular value decomposition, for square matrices this is possible
+exactly when the 2 defects have the same eigenvalues with multiplicities. For example, take $z_1=e_{11}/\sqrt2$ and
+$z_2=e_{12}/\sqrt2$ in $M_2(\mathbb C)$ as in \cite{zoo}. The
+defects are $1_2/2$ and $e_{22}$, so one height will not do.
+How many can we need? In this example we can take
+\[
+ w_1=e_{21}/\sqrt2,\qquad w_2=e_{22}/\sqrt2 .
+\]
+Both new coordinates send their inputs into the same line. We have
+split the first defect into 2 pieces of rank one in order to fit
+them into the second. With larger matrices we can arrange the same
+kind of splitting by reading the diagonals of a square array.
+
+\begin{thm}
+Every point of the complex free ball in matrices of size $n$ can be
+completed to a complex free sphere by adjoining $n$ coordinates of
+the same size. This bound is sharp already for $N=2$.
+\end{thm}
+\begin{proof}
+The defects $D_1=1-Q_1,D_2=1-Q_2$ have equal trace. Diagonalize
+them in bases $(f_a)$ and $(g_b)$ with eigenvalues $s_a$ and $t_b$.
+Write $T=\sum_a s_a=\sum_b t_b$. If $T=0$ we are done. Otherwise
+consider the rectangular array of numbers $m_{ba}=t_b s_a/T$.
+The column sums are $s_a$, and the row sums are $t_b$. Read off one
+cyclic diagonal at a time, putting
+\[
+ w_k f_a=\sqrt{m_{a+k,a}}\,g_{a+k},\qquad 0\leq k<n ,
+\]
+where indices are taken modulo $n$. Each $w_k$ has orthogonal
+columns and orthogonal rows in the chosen bases. Hence
+$\sum_k w_k^*w_k=D_1$ and $\sum_k w_kw_k^*=D_2$.
+
+For sharpness take a diagonal matrix and a weighted shift, given by
+\[
+ z_1 e_a=\sqrt{\frac{a-1}{n}}\,e_a,\qquad
+ z_2 e_a=\sqrt{\frac{n-a}{n}}\,e_{a+1}\qquad(1\leq a\leq n),
+\]
+with $z_2e_n=0$. Each column receives total squared weight $(n-1)/n$.
+The first row receives zero and every other row receives one.
+Thus $D_1=1_n/n$ and $D_2=e_{11}$. Each added matrix must have
+range in $\mathbb C e_1$, so at least $n$ are needed to supply
+the rank of $D_1$.
+\end{proof}
+For the projected volume we keep the first $N$ coordinates of a
+row of $U_M^+$ in its Haar representation. How are the 2 squared radii related?
+
+\begin{prop}
+For $N,j\geq1$ under the projected complex trace, $Q_1$ and $Q_2$
+are freely independent and both have the law of the real $Q$.
+\end{prop}
+\begin{proof}
+By free complexification \cite{unitary,zoo} we can take $z_i=w x_i$,
+where $w$ is a Haar unitary free from the real row. Thus $Q_1=Q$
+and $Q_2=wQw^*$. A centered polynomial in the latter has the form
+$wf(Q)w^*$ with $f(Q)$ centered. Alternating these with centered
+polynomials in $Q$ gives words of trace zero by freeness.
+\end{proof}
+This already has a consequence in the smallest case. Keep just one
+entry $z$ of $U_2^+$. Both $z^*z$ and $zz^*$ are uniform on $[0,1]$.
+With ordinary area on the disk we would get the very same 2 laws,
+but the 2 variables would coincide. Here they generate an algebra
+with no matrix points at all.
+
+In general the common distribution function $F$ of $Q_1,Q_2$ is continuous,
+by Theorem~\ref{aw} for $M>2$ and the uniform law for $M=2$.
+Thus $F(Q_i)$ is uniform on $[0,1]$. It follows that
+\[
+ U=\exp(2\pi i F(Q_1)),\qquad V=\exp(2\pi i F(Q_2))
+\]
+are free Haar unitaries. This gives a convenient way to test
+whether a representation by matrices is possible.
+
+\begin{thm}
+For $N,j\geq1$ the reduced projected complex ball algebra admits no
+unital finite-dimensional representation.
+\end{thm}
+\begin{proof}
+The reduced words in $U,V$ form an orthonormal
+basis in the trace representation of the algebra they generate.
+Since the trace is faithful, we can compute norms there. Left
+multiplication by $U,V$ acts on the words by the 2 generators of
+the free group.
+
+For any 2 unitary matrices $A,B$ of the same size put
+$T=U\otimes A+V\otimes B$. We claim that $\|T+T^*\|\leq2\sqrt3$.
+Indeed the graph of reduced words is a tree with $4$ neighbors at
+each vertex. Orient each edge away from the empty word. For a
+finitely supported family of vectors $\xi$, the contribution from
+an edge with parent $p$ and child $c$ to the quadratic form has
+absolute value at most
+\[
+ 2\|\xi_p\|\,\|\xi_c\|\leq
+ \frac1{\sqrt3}\|\xi_p\|^2+\sqrt3\|\xi_c\|^2 .
+\]
+Each vertex has $3$ children and one parent, except the root which
+has $4$ children. Summation gives the claim.
+
+If $\rho$ were a unital representation into matrices, take
+$A=\overline{\rho(U)}$ and $B=\overline{\rho(V)}$. In the image
+under $\rho\otimes id$, both terms of $T$ fix $\sum_a e_a\otimes e_a$
+by unitarity. Hence the image of $T+T^*$ has eigenvalue $4$,
+a contradiction.
+\end{proof}
+
+\section{Where did the matrix points go?}\label{triples}
+
+The complex ball had 2 radii to play with. What can we do with
+a single one? In the real case the universal ball has matrix points
+of every size, and these suffice to calculate every norm. We now
+try to find just one matrix point of the reduced projected ball.
+
+Let us keep $3$ coordinates of a free sphere in $M\geq4$ coordinates.
+Write $A$ for the reduced algebra they generate. There are 2 things
+we can do with these coordinates. We can rotate them, and we can
+change their signs. In the latter operation, the signs themselves
+can be matrices, or even operators on an infinite dimensional space.
+
+More precisely, let $s_1,s_2,s_3$ be arbitrary self-adjoint unitaries
+in a $C^*$-algebra with a faithful tracial state. We can make
+the substitution
+\[
+ x_i\longrightarrow x_i\otimes s_i,\qquad i=1,2,3 .
+\]
+This is an isometric homomorphism on $A$. Indeed we can use the
+diagonal orthogonal matrix with these $3$ signs followed by ones,
+and apply the right translation argument of Section~\ref{elsewhere}.
+The product trace is faithful on the minimal tensor product and
+the moments are unchanged. The same argument applies to ordinary
+orthogonal changes of the $3$ coordinates.
+
+Let us try to realize $x_i$ by matrices $A_i$ of size $d$. For
+ordinary signs our choice of matrices just has to work with any
+of the $8$ sign patterns. Free signs impose a curious restriction
+on their ranks.
+
+To see where the restriction comes from, take the free product
+$\Gamma=\mathbb Z_2*\mathbb Z_2*\mathbb Z_2$, with generators $g_i$.
+A reduced word is a string in the $3$ letters with no immediate
+repetitions. Put the empty word in the middle and arrange the others
+according to their first letters. The drawing shows the first $2$ levels,
+with $ij$ standing for $g_i g_j$.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+\node[ink] (o) at (0,0) {$\emptyset$};
+\foreach \x/\i/\j/\k/\c in {-3/1/2/3/sea,0/2/1/3/wine,3/3/1/2/ochre}{
+ \node[\c] (a\i) at (\x,-.85) {$\i$};
+ \node[\c] (b\i) at (\x-.65,-1.7) {$\i\j$};
+ \node[\c] (c\i) at (\x+.65,-1.7) {$\i\k$};
+ \draw[\c,thick] (o)--(a\i) (b\i)--(a\i)--(c\i);
+}
+\end{tikzpicture}
+\end{center}
+Multiplication on the left by $g_1$ takes everything outside the
+first branch onto that branch, by adding an initial $1$. On the branch
+itself the same operation erases the initial $1$. Each of our $3$
+signs will therefore exchange one part of a partition with the whole
+of its complement.
+
+Suppose for a moment that we have an irreducible representation
+on $\mathbb C^d$, sending $x_i$ to $A_i$. We are going to put a
+positive matrix $R_i$ on each of the $3$ branches. Their sum will
+be at most $R=1_d/d$. The important point is that we can arrange
+\[
+ (R-R_i)A_i=A_i R_i .
+\]
+This is the matrix analogue of exchanging the branch with its
+complement. Let us do the construction.
+
+The positive element
+\[
+ \sum_i(x_i\otimes1-1\otimes\bar A_i)^2\in A\otimes M_d(\mathbb C)
+\]
+cannot be invertible. In the given representation each difference
+annihilates $\sum_a e_a\otimes e_a$. Now take the free signs, acting
+by left multiplication by the generators $g_i$ on $l^2(\Gamma)$. The group trace on
+the reduced group algebra is faithful. Thus the same sum is still
+noninvertible after our isometric substitution.
+
+Represent $A$ faithfully on $H$. A unit vector in
+$H\otimes l^2(\Gamma)\otimes\mathbb C^d$ is a family of matrices
+$\xi_g:\mathbb C^d\to H$ with $\sum_g\|\xi_g\|_{HS}^2=1$.
+Taking approximate null vectors for the sum gives a sequence with
+\[
+ \sum_g\|x_i\xi_g-\xi_{g_i g}A_i\|_{HS}^2\longrightarrow0
+ \qquad(i=1,2,3).
+\]
+Here the conjugate matrix acts on the right as $A_i$ by self-adjointness.
+Let $C_i$ consist of words starting with $g_i$. Passing to a subsequence
+we can form the limits
+\[
+ R=\lim\sum_g\xi_g^*\xi_g,\qquad R_i=\lim\sum_{g\in C_i}\xi_g^*\xi_g .
+\]
+Multiplication by $g_i$ interchanges $C_i$ and its complement. In
+$\sum_{g\in C_i}\xi_{g_i g}^*x_i\xi_g$ we can move $x_i$ to either
+side, with errors tending to zero by Cauchy-Schwarz. This gives
+\[
+ (R-R_i)A_i=A_i R_i .
+\]
+Summing instead over all words gives $RA_i=A_iR$. By irreducibility
+and $\operatorname{Tr} R=1$ we get the promised $R=1_d/d$.
+Here is the restriction on ranks.
+
+\begin{lem}\label{ranks}
+If $A_1,A_2,A_3$ are the images of $x_1,x_2,x_3$ under a unital
+representation of $A$ on $\mathbb C^d$, then
+\[
+ \operatorname{rank} A_1+\operatorname{rank} A_2+
+ \operatorname{rank} A_3\leq 2d .
+\]
+In fact each real linear combination of the $A_i$ has rank at most
+$2d/3$.
+\end{lem}
+\begin{proof}
+For the sum bound we can add over the irreducible parts.
+In the irreducible case use the construction above.
+Multiply $(R-R_i)A_i=A_i R_i$ by the inverse of $A_i$ on its range,
+extended by zero on the kernel, and take traces. With $P_i$ the
+range projection this gives
+\[
+ \frac{\operatorname{rank}A_i}{d}=2\operatorname{Tr}(P_iR_i)
+ \leq2\operatorname{Tr} R_i .
+\]
+The 3 sets $C_i$ are disjoint, proving the sum bound.
+
+Finally let $r$ be the largest rank in the real linear span. Almost
+every direction has rank $r$, since a nonzero minor of order $r$
+vanishes only on a set of measure zero on the sphere. A generic
+orthogonal change of coordinates gives this rank to all $3$ matrices
+at once. Hence $3r\leq2d$.
+\end{proof}
+The rank estimate says that every coordinate must have a large kernel.
+The hole in the projected disk says that no 2 of these kernels can
+meet in a nonzero vector. In fact we can use complex directions too.
+
+\begin{lem}\label{directions}
+There is a $\delta>0$ such that in every such representation, writing
+$B,C,D$ for the images of the coordinates, we have
+\[
+ B^2+(\alpha C+\beta D)^*(\alpha C+\beta D)\geq\delta\,1
+\]
+whenever $\alpha,\beta\in\mathbb C$ and $|\alpha|^2+|\beta|^2=1$.
+\end{lem}
+\begin{proof}
+Take the lower endpoint in Theorem~\ref{support} for $N=2$, so
+$x_1^2+x_2^2\geq\delta\,1$. Complete $e_1$ and
+$\alpha e_2+\beta e_3$ to a unitary basis of $\mathbb C^3$. Use the
+$2$ by $2$ matrix model of Section~\ref{elsewhere} for this unitary,
+leaving the remaining $M-3$ coordinates alone. Right translation
+preserves the inequality. Its upper left corner gives the assertion
+on applying the representation.
+\end{proof}
+It remains to see what the $3$ kernels can look like. This last
+part of the argument takes place entirely in finite dimensions.
+
+\begin{thm}
+For $3\leq N<M$ the reduced real projected ball algebra has no
+unital finite-dimensional representation.
+\end{thm}
+\begin{proof}
+Restrict to the first $3$ coordinates. Rotate so that the first
+matrix $B$ has maximal rank $r$ in the real span of $B,C,D$. Put
+$K=\ker B$, $s=d-r$, $W=K^\perp$ and $J=(B|_W)^{-1}$. In the
+decomposition $W\oplus K$ we have
+\[
+ B+zC=\begin{pmatrix}J^{-1}+zC_{11}&zT\\zT^*&zC_{22}\end{pmatrix}.
+\]
+For small real $z$ the upper left block is invertible and already
+has rank $r$. The Schur complement must vanish. Its first 2
+coefficients give $C_{22}=0$ and $T^*JT=0$. Thus $T=C|_K$ maps
+$K$ to $W$, injectively by Lemma~\ref{directions}. The same holds
+for $L=D|_K$, and applying the calculation to $C+D$ gives
+\[
+ T^*JT=L^*JL=0,\qquad T^*JL+L^*JT=0 .
+\]
+In the nondegenerate Hermitian form given by $J$, the space $TK$
+is orthogonal to itself. Hence $s\leq r/2$. Lemma~\ref{ranks} gives
+the reverse inequality, so $r=2s$.
+
+Now use $2$ anticommuting signs $U,V$, for instance the Pauli
+matrices. The triple $B\otimes1,C\otimes U,D\otimes V$ is another
+representation. The first matrix still has maximal rank, since
+its rank is $2r=4d/3$ and Lemma~\ref{ranks} applies in size $2d$.
+Repeating the mixed identity gives
+\[
+ T^*JL\otimes UV+L^*JT\otimes VU=0 .
+\]
+Thus $T^*JL-L^*JT=0$ as well, and $T^*JL=0$. The orthogonal
+complement of $TK$ for the form $J$ is $TK$ itself by dimension.
+Hence $LK=TK$. The endomorphism $T^{-1}L$ of $K$ has a complex
+eigenvalue, so some normalized complex combination of $T,L$
+kills a nonzero vector of $K$. This contradicts Lemma~\ref{directions}.
+\end{proof}
+For $N\geq3$ the von Neumann algebras generated by the projected
+coordinates are strongly solid $II_1$ factors \cite{zoo}. Here we have
+excluded finite dimensional representations already on the reduced
+$C^*$-algebras.
+
+In dimension one the projected algebra is commutative. In dimension
+$2$ the rank argument with $2$ signs gives no restriction at all.
+So the disk once again has a question of its own.
+
+\begin{question}
+Does the reduced real ball obtained by keeping $2$ of $4$ coordinates
+admit a unital representation by matrices of any finite size?
+\end{question}
+
+\section{Can the radius go backwards?}\label{markov}
+
+Suppose we know the first $k$ coordinates of a free sphere in $M$ coordinates.
+How much will the next square add? Put
+\[
+ Q_k=x_1^2+\ldots+x_k^2,\qquad
+ \mathcal B_k=W^*(x_1,\ldots,x_k)
+\]
+in the tracial representation. Write $\mathbb E_k$ for conditional
+expectation onto $\mathcal B_k$, that is, orthogonal projection in
+$L^2$ onto the closed span of words in these $k$ letters.
+
+The unseen squares add up to $1-Q_k$. Permuting them leaves our
+information unchanged, so they all have the same conditional mean.
+Thus, for $k<l<M$,
+\[
+ \mathbb E_k(Q_l)=Q_k+\frac{l-k}{M-k}(1-Q_k).
+\]
+Does $Q_k$ still suffice if we want the entire conditional law?
+
+\begin{thm}\label{past}
+For $1\leq k<l<M$ and any bounded Borel function $f$ we have
+$\mathbb E_k(f(Q_l))\in W^*(Q_k)$. More precisely, writing
+$P_m^{(k)}$ for the monic polynomial of Proposition~\ref{jac} at
+$N=k$, we have
+\[
+ \mathbb E_k\big(P_m^{(l)}(Q_l)\big)
+ =\prod_{a=1}^m\frac{1-lu_a}{1-ku_a}\ P_m^{(k)}(Q_k)
+\]
+for all $m\geq0$, with the empty product equal to one.
+\end{thm}
+\begin{proof}
+Call an index visible if it is at most $k$. Let $R$ keep just the
+coefficients with all indices visible. We have
+\[
+ z\in H_n,\quad Rz=0\quad\Longrightarrow\quad
+ \mathbb E_k(p_n(z))=0 .
+\]
+Indeed, pair $p_n(z)$ against any word in the visible letters using
+\cite{int}. A string joining 2 legs of $z$ forces an innermost
+string joining neighbors there, giving zero by harmonicity. Otherwise
+every leg of $z$ is matched to a visible letter, giving zero by $Rz=0$.
+
+Write $z_n(l),w_n(l),c_n(l)$ for the quantities of Lemma~\ref{cap}
+with $N=l$. The trick is to look at the first leg of a cup. We have
+\[
+ \begin{aligned}
+ w_{2m}(l)&=\sum_{i=1}^l e_i\otimes f_{2m-1}
+                       (e_i\otimes z_{2m-2}(l)),\\
+ T_{2m-1}z_{2m-2}(l)&=\sum_{i=1}^M e_i\otimes f_{2m-1}
+                       (e_i\otimes z_{2m-2}(l)).
+ \end{aligned}
+\]
+After applying $R$ the 2 sums agree. Thus the projection formula gives
+\[
+ Rz_{2m}(l)=c_{2m}(l)\,R T_{2m-1}z_{2m-2}(l)
+\]
+since $1-r_{2m-1}c_{2m-1}(l)=c_{2m}(l)$. The same holds with $k$
+in place of $l$.
+
+Now $R T_n y$ depends only on $Ry$. Indeed in the expansion
+$T_n y=Uy-r_{n-1}\sum_i e_i\otimes T_{n-1}y_i$ of
+Lemma~\ref{cap} we need only the visible $i$, and then by induction
+only $Ry_i$. Starting with $T_1=U$ and $z_0=1$ we get
+\[
+ Rz_{2m}(l)=\prod_{a=1}^m\frac{c_{2a}(l)}{c_{2a}(k)}\ Rz_{2m}(k).
+\]
+By the proof of Proposition~\ref{jac} these are exactly the ratios
+in the statement. Apply our first observation to the difference
+of the 2 harmonic tensors with this multiplier. Since
+$P_m^{(k)}(Q_k)$ is already in $\mathcal B_k$, this proves the formula.
+Polynomial approximation in $L^2$ of the law of $Q_l$ finishes the proof.
+\end{proof}
+
+This is the Markov property with all the earlier coordinates available.
+Here is how much uncertainty remains after making our prediction.
+
+\begin{cor}
+Writing $d=M-k$ for the number of unseen coordinates and $b=l-k$
+for the number we are about to uncover, we have
+\[
+ \mathbb E_k\big((Q_l-\mathbb E_k(Q_l))^2\big)
+ =\frac{b(d-b)}{d^2}\,\frac{(1-Q_k)(d-1+Q_k)}{Md-1}
+\]
+for the conditional variance of $Q_l$.
+\end{cor}
+\begin{proof}
+By Proposition~\ref{jac} we have $P_1^{(k)}(Q_k)=Z_k=Q_k-k/M$
+and $P_2^{(k)}(Q_k)=Z_k^2-D_k Z_k-V_k$, where
+\[
+ D_k=\frac{(M-2k)(M-2)}{M(M^2-2)},\qquad
+ V_k=\frac{k(M-k)}{M^2(M+1)} .
+\]
+The first 2 multipliers are $a=(d-b)/d$ and
+$c=a(M(d-b)-1)/(Md-1)$. Thus the conditional variance is
+\[
+ (c-a^2)Z_k^2+(aD_l-cD_k)Z_k+V_l-cV_k .
+\]
+Replacing $Z_k$ by $Q_k-k/M$ and factoring gives the result.
+\end{proof}
+So the uncertainty is greatest halfway through the remaining
+coordinates. The second factor depends only on where we start.
+
+We can even describe the transition probabilities. Write $A_k,B_k$
+for the constants in Theorem~\ref{aw} at $N=k$ and put
+\[
+ Y_k=\frac{Q_k-A_k-B_k}{2\sqrt{A_k B_k}},\qquad
+ s_k=\frac{k-t}{1-kt},\qquad t+t^{-1}=M,\quad 0<t<1 .
+\]
+The times $s_k$ increase from $1$ to $1/q$, with $q=t^2$.
+
+\begin{prop}
+For $r=s_k<s=s_l$ the transition from $Y_k=x$ to $Y_l$ is the
+Askey-Wilson probability measure $K_{r,s}(x,dy)$ of base $q$ with
+parameters
+\[
+ t\sqrt s,\quad -q\sqrt s,\quad
+ \sqrt{r/s}\big(x+i\sqrt{1-x^2}\big),\quad
+ \sqrt{r/s}\big(x-i\sqrt{1-x^2}\big).
+\]
+In other words, $\mathbb E_k(f(Y_l))=\int f(y)K_{r,s}(Y_k,dy)$.
+\end{prop}
+\begin{proof}
+Take the Askey-Wilson process of Bryc and Weso{\l}owski \cite{bryc}
+with their $(A,B,C,D)=(t,-q,-1,t)$. The products $AC,AD,BC,BD$
+are $-t,q,q,-t^3$, and $ABCD=q^2$, so their hypotheses hold.
+Since $\eta=1/\sqrt{s_k}$ their marginal parameters at $s_k$ are
+$(t/\eta,-q/\eta,-\eta,t\eta)$ as in Theorem~\ref{aw}.
+
+Put
+$(b;q)_m=\prod_{j=0}^{m-1}(1-bq^j)$. For the monic polynomials in
+the $Y$ variable Theorem~\ref{past} gives the multiplier
+\[
+ \left(\frac rs\right)^{m/2}
+ \frac{(-t^3s;q)_m}{(-t^3r;q)_m},
+\]
+since $1-ku_a=(1-kt)(1+t s_k q^a)/(1-q^{a+1})$ and
+$\sqrt{A_kB_k}=(1-kt)\sqrt{s_k}/((1-t)(M+2))$.
+By \cite{bryc} their martingale
+polynomial of degree $m$ at time $s$ has leading coefficient
+$s^{m/2}/(-t^3s;q)_m$ times a constant independent of $s$. Indeed
+the time-dependent factor on the raising term at step $j$ of
+their recurrence is $1+t^3s q^j$. Taking the ratio of the leading coefficients
+at $r$ and $s$ gives exactly our multiplier. This proves the formula
+on polynomials, hence on bounded Borel functions by the monotone
+class theorem.
+\end{proof}
+
+For example the disk in dimension $M=4$ occurs at the middle time
+$s_2=1/t$ on a logarithmic scale. More generally
+$s_k s_{M-k}=1/q$. Thus turning the list of coordinates around
+corresponds to reflecting the logarithmic clock about its midpoint.
+Start the classical chain at time $s_1$ with the law of $Y_1$, use
+the above transitions and undo the affine change at each time. Call
+the result $\widetilde Q_k$. It has the same time-ordered moments as
+our partial sums.
+Indeed, in a product of functions of $Q_{k_1},\ldots,Q_{k_n}$ with
+$k_1<\ldots<k_n$, condition the last factor on $\mathcal B_{k_{n-1}}$
+and repeat. The order here is essential.
+
+Take $M=4$. On the ordinary sphere the pair of partial sums fills a
+triangle. For our chain Theorem~\ref{support} gives the intervals
+$[0,2/3]$ and $[1/2-1/\sqrt6,1/2+1/\sqrt6]$. Every transition
+density is positive throughout the interior of the second interval,
+by the product formula. Thus the pair fills a rectangle.
+\begin{center}
+\begin{tikzpicture}[x=3.7cm,y=3.7cm]
+\foreach \u/\name in {0/{Ordinary sphere},1.63/{Askey-Wilson chain}}{
+\begin{scope}[shift={(\u,0)}]
+\ifdim\u pt=0pt
+ \fill[sea!19] (0,0)--(1,1)--(0,1)--cycle;
+ \draw[ochre,very thick] (0,1/3)--(1,1);
+\else
+ \fill[sea!19] (0,.091752) rectangle (2/3,.908248);
+ \fill[wine!73] (.5,.091752) rectangle (2/3,.25);
+ \draw[ochre,very thick] (0,1/3)--(2/3,7/9);
+ \draw[ink!60,dotted] (.5,0)--(.5,.25)--(0,.25);
+ \node[below] at (.5,0) {\small $1/2$};
+ \node[left] at (0,.25) {\small $1/4$};
+\fi
+\draw[ink!45] (0,1)--(1,1)--(1,0);
+\draw[ink,dashed] (0,0)--(1,1);
+\draw[ink] (0,1)--(0,0)--(1,0);
+\node[below] at (0,0) {\small $0$};
+\node[below] at (1,0) {\small $1$};
+\node[left] at (0,1) {\small $1$};
+\node[above,ink] at (.5,1.02) {\small \name};
+\end{scope}}
+\end{tikzpicture}
+
+{\small First sum across, second sum up. Both conditional means
+lie on the line $y=(1+2x)/3$.}
+\end{center}
+In the small colored corner we have $\widetilde Q_1>1/2$ and
+$\widetilde Q_2<1/4$. The radius has gone backwards! But surely
+$Q_2-Q_1=x_2^2\geq0$. What have we measured?
+
+Let $P=1_{(1/2,1]}(Q_1)$ and $F=1_{[0,1/4)}(Q_2)$. The probability
+of the corner is $h_M(PF)=\|FP\|_2^2$. Integrating the 2 Askey-Wilson
+densities gives $h_M(P)\simeq0.1421$ and $h_M(PF)\simeq0.001736$.
+The ranges cannot share a unit vector, since on it the first square would exceed
+the sum of the first 2 squares. Yet the ranges need not be orthogonal.
+
+\section{A bridge made of squares}\label{bridge}
+
+How does a point of the ball acquire its radius? Let us uncover the
+coordinates one at a time. On the free sphere in $M$
+coordinates put
+\[
+ Q_k=x_1^2+\ldots+x_k^2,\qquad 0=Q_0\leq Q_1\leq\ldots\leq Q_M=1 .
+\]
+At each step we add a positive operator of mean $1/M$. We start at
+zero and we must arrive at one. Where can we be in between? Here is
+the answer given by Theorem~\ref{support} for $M=16$.
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=4.05cm]
+\foreach \y/\lab in {0/0,.5/{1/2},1/1}{
+ \draw[ink!17] (0,\y)--(16,\y);
+ \node[left,ink] at (0,\y) {\small $\lab$};}
+\foreach \k in {0,4,8,12,16}
+ \node[below,ink] at (\k,-.03) {\small $\k$};
+\draw[wine,densely dashed] (0,0)--(16,1);
+\foreach \k in {1,...,15}{
+ \pgfmathsetmacro{\lft}{(\k+1-2*sqrt((\k*(16-\k)-1)/14))/18}
+ \pgfmathsetmacro{\rgt}{(\k+1+2*sqrt((\k*(16-\k)-1)/14))/18}
+ \draw[sea,line width=2.2pt] (\k,\lft)--(\k,\rgt);}
+\foreach \k in {0,...,16}
+ \fill[wine] (\k,{\k/16}) circle (1.45pt);
+\node[right] at (16.3,-.03) {$k$};
+\end{tikzpicture}
+
+{\small The vertical segments give the spectra of $Q_k$. The dots give the means $k/16$.}
+\end{center}
+The vertical segments first get longer and then get shorter. This is
+quite natural. If we have seen all but one coordinate, the uncertainty
+about the sum is exactly that of the last square.
+
+How much should we magnify the picture in order to see something as
+$M$ grows? By Proposition~\ref{jac} the variance of $Q_k$ is the product
+$E_1F_0$ with $N=k$. Thus
+\[
+ h_M(Q_k)=\frac kM,\qquad
+ h_M\left(\left(Q_k-\frac kM\right)^2\right)=
+             \frac{k(M-k)}{M^2(M+1)} .
+\]
+For a single square this gives a standard deviation of order $1/M$.
+Halfway across the picture it is of order $1/\sqrt M$. Let us look at both scales, and at what happens in between.
+
+\medskip
+\noindent\textbf{The first few steps.}
+Put $y_i=\sqrt M\,x_i$. Recall that a centered semicircular family
+with covariance $K$ has odd moments zero and even moments
+\[
+ \tau(S_{i_1}\ldots S_{i_{2l}})=
+ \sum_{\pi\in NC_2(2l)}\prod_{\{a,b\}\in\pi}K(i_a,i_b).
+\]
+Here $NC_2(2l)$ denotes the noncrossing pairings of $2l$ points.
+The identity covariance gives freely independent standard semicircular
+variables. For one entry the following limit goes back to \cite{int}.
+Brannan \cite{brannan} proves joint convergence even in norm for any
+fixed family of normalized entries. Here is the moment argument.
+
+\begin{prop}\label{firstsquares}
+For fixed $k\geq1$ the first $k$ variables $y_i$ converge jointly in
+moments to free standard semicirculars $S_1,\ldots,S_k$. Consequently
+\[
+ MQ_k\ \longrightarrow\ S_1^2+\ldots+S_k^2
+\]
+in moments, with the free Poisson law of rate $k$ on the right.
+\end{prop}
+\begin{proof}
+In the integration formula of \cite{int} all row indices are equal.
+Thus the coefficient of a pairing $\pi$ for a word of length $2l$ in
+the $y_i$ is $M^l$ times a row sum of the inverse Gram matrix. For
+fixed $l$ the Gram matrix has diagonal $M^l$ and other entries at
+most $M^{l-1}$. After division by $M^l$ we can invert by a geometric
+series for large $M$. Our coefficient is therefore
+$1+O_l(M^{-1})$, independently of the column indices. The pairing
+requires just that the 2 indices on each of its strings coincide.
+This proves the first assertion, since the odd moments vanish.
+
+To see the free Poisson moments, expand the $l$-th power of the sum
+of squares. Join a noncrossing pairing of $2l$ letters to the adjacent
+pairs supplied by the squares. The components give a noncrossing
+partition $\rho$ of $l$ places, each such partition occurring once.
+Indeed for a block $i_1<\ldots<i_b$ join the right leg of $i_a$ to
+the left leg of $i_{a+1}$ cyclically. This gives a noncrossing pairing
+recovering the block, and both sets have the same Catalan cardinality.
+There are $k$ choices of index per block, independently. We get
+\[
+ \tau\big((S_1^2+\ldots+S_k^2)^l\big)=
+ \sum_{\rho\in NC(l)} k^{|\rho|} ,
+\]
+where $NC(l)$ denotes all noncrossing partitions. Thus every free
+cumulant is $k$, as claimed.
+\end{proof}
+For instance the first 3 moments are $k,k^2+k,k^3+3k^2+k$. For $k=2$
+the support of $MQ_2$ tends to $[3-2\sqrt2,3+2\sqrt2]$. More generally
+the endpoints in Theorem~\ref{support}, multiplied by $M$, tend to
+$(\sqrt k\pm1)^2$. Even on this small scale we can still see the hole
+as soon as we keep 2 coordinates.
+
+\medskip
+\noindent\textbf{Listening to many squares.}
+In the middle of the picture we must subtract the mean. Here the
+sphere relation comes in handy. For any real weights $b_i$ we have
+\[
+ \sum_i b_i(y_i^2-1)=\sum_i(b_i-\bar b)y_i^2,\qquad
+ \bar b=\frac1M\sum_i b_i ,
+\]
+because $\sum_i y_i^2=M$. Thus we can center the weights instead of
+the squares. Write $Z_M(v)=\sum_{i=1}^M v(i)y_i^2$ for a vector $v$
+of sum zero. The exact covariance is
+\[
+ h_M(Z_M(v)Z_M(w))=\frac M{M+1}\langle v,w\rangle .
+\]
+Indeed $h_M(y_i^4)=2M/(M+1)$, and summing over $j$ in
+$h_M(y_i^2y_j^2)$ gives $M$, so the common value for $j\ne i$ is
+$M/(M+1)$.
+
+\begin{thm}\label{weights}
+Let $v_1,\ldots,v_l\in\mathbb R^M$ depend on $M$, have sum zero and
+satisfy
+\[
+ \max_i |v_a(i)|\to0,\qquad
+ \langle v_a,v_b\rangle\to K(a,b)
+\]
+for all $a,b$. Then the $Z_M(v_a)$ converge jointly in moments to a
+centered semicircular family of covariance $K$. We can include any
+fixed number of the $y_i$ in this convergence. Their limiting standard
+semicirculars are free from the whole family of weighted sums.
+\end{thm}
+\begin{proof}
+Expand a word in the $y_i$ and $Z_M(v_a)$, reserving one place for
+each $y_i$ and 2 consecutive places for each square. For even total
+length the pairing coefficients are again $1+O(M^{-1})$. We must
+now check that we can sum the indices without magnifying the error.
+
+Join the 2 places of each square below the line, and draw the pairing
+above. Every component is a cycle of squares or a path between 2
+single letters. All indices on one component must be equal. Here are
+3 possibilities.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+ \draw[sea,thick] (0,0) arc(180:0:.6);
+ \foreach \x/\i in {0/i,1.2/j}{
+  \fill[ink] (\x,0) circle (.045);
+  \node[below] at (\x,-.06) {\small $\i$};}
+ \node at (.6,-.94) {$\delta_{ij}$};
+\end{scope}
+\begin{scope}[shift={(4,0)}]
+ \draw[sea,thick] (0,0) arc(180:0:.9) (.6,0) arc(180:0:.3);
+ \draw[wine,thick] (0,0) arc(180:360:.3) (1.2,0) arc(180:360:.3);
+ \foreach \x in {0,.6,1.2,1.8} \fill[ink] (\x,0) circle (.045);
+ \node at (.3,-.48) {\small $v$};
+ \node at (1.5,-.48) {\small $w$};
+ \node at (.9,-.94) {$\langle v,w\rangle$};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+ \draw[sea,thick] (0,0) arc(180:0:.3) (1.2,0) arc(180:0:.3);
+ \draw[wine,thick] (.6,0) arc(180:360:.3);
+ \foreach \x in {0,.6,1.2,1.8} \fill[ink] (\x,0) circle (.045);
+ \node[below] at (0,-.06) {\small $i$};
+ \node[below] at (1.8,-.06) {\small $j$};
+ \node at (.9,-.48) {\small $v$};
+ \node at (.9,-.94) {$\delta_{ij}v(i)$};
+\end{scope}
+\end{tikzpicture}
+
+{\small The first 2 components can survive. The third tends to zero.}
+\end{center}
+A cycle of one square gives zero by centering. A cycle of $b\geq2$
+squares contributes a sum bounded in absolute value by
+\[
+ \left|\sum_i v_{a_1}(i)\ldots v_{a_b}(i)\right|
+ \leq \|v_{a_1}\|_2\|v_{a_2}\|_2\prod_{j=3}^b\|v_{a_j}\|_\infty .
+\]
+The bound is uniform and tends to zero for $b>2$. A path has its
+index fixed by its endpoints and contributes zero in the limit as
+soon as it visits a square.
+
+Thus all contributions are bounded. The survivors are noncrossing
+pairings of the original variables, matching letters with letters
+and sums with sums. Each has a unique expansion, since 2 matched
+squares must use the nested pairing shown in the middle. This is
+the semicircular formula with the claimed covariance and zero
+mixed covariances. Odd total length gives zero on both sides.
+\end{proof}
+
+\medskip
+\noindent\textbf{The bridge.}
+Let $S(t)$ be a free Brownian motion, that is, a centered semicircular
+family with covariance $\min(s,t)$. We can make it return to zero at
+time one by subtracting $tS(1)$ at time $t$. The resulting free Brownian
+bridge $B(t)=S(t)-tS(1)$ has covariance $\min(s,t)-st$, as in Ortmann \cite{ort}.
+
+\begin{thm}\label{twoscales}
+Let $L=L(M)$ tend to infinity with $L/M\to0$. On $[0,1]$ put
+\[
+ B_M(t)=\frac{MQ_{[Mt]}-[Mt]}{\sqrt M},
+ \qquad
+ D_M(t)=\frac{MQ_{[Lt]}-[Lt]}{\sqrt L}.
+\]
+In joint moments at finitely many times, $B_M$ tends to a free Brownian
+bridge and $D_M$ to a free Brownian motion. These 2 limiting families
+and the limiting coordinates of Proposition~\ref{firstsquares} are
+mutually free.
+\end{thm}
+\begin{proof}
+For $H=M,L$ the weights at time $t$ are
+\[
+ v_{H,t}(i)=\frac1{\sqrt H}
+ \left(1_{\{i\leq[Ht]\}}-\frac{[Ht]}{M}\right).
+\]
+They have sum zero and largest absolute value at most $1/\sqrt H$.
+At times $s,t$ with $a=[Hs]$ and $b=[Ht]$
+their scalar product is
+\[
+ \frac{\min(a,b)}H-\frac{ab}{HM}.
+\]
+The second term tends to $st$ for $H=M$ and to zero for $H=L$.
+For the mixed product take $a=[Ms]$, $b=[Lt]$.
+Both $\min(a,b)$ and $ab/M$ lie in $[0,L]$. Dividing their difference
+by $\sqrt{ML}$ gives a bound $\sqrt{L/M}$ in absolute value.
+Theorem~\ref{weights} applies.
+\end{proof}
+Thus near the left end of the picture we can see a whole Brownian
+motion inside the bridge. We can also measure the failure of 2 partial
+sums to commute. For $0<s<t<1$ we get
+\[
+ \lim_{M\to\infty}\|[B_M(s),B_M(t)]\|_2^2=2s(t-s)(1-t).
+\]
+Indeed for $A=B(s)$ and $C=B(t)$ the difference
+$\tau(A^2C^2)-\tau(ACAC)$ is $s(1-s)t(1-t)-s^2(1-t)^2$ by the 2
+noncrossing pairings. Twice this difference gives the formula.
+
+At a single time $0<t<1$ the endpoints in Theorem~\ref{support}, centered and
+rescaled for $B_M$, tend to $\pm2\sqrt{t(1-t)}$. The corresponding
+limits for $D_M$ are $\pm2\sqrt t$. Thus we have convergence of
+polynomial norms at each time. This also works for several times
+and both scales together.
+
+A tiny atom of mass $1/M$ sitting far away from the rest of the law
+can disappear in every fixed moment and still govern the norms. How
+do we rule out such a phenomenon for polynomials in the whole walk?
+
+\begin{thm}
+The joint convergence in Theorem~\ref{twoscales} holds also for the
+norms of all noncommutative polynomials in the reduced algebras.
+This holds for every finite choice of times.
+\end{thm}
+\begin{proof}
+First fix the times and call the 2 evaluations $Y_M,Y$, with $d$ the
+degree of the polynomial. We use Brannan's uniform rapid decay estimate
+\cite{brannan}. A polynomial of degree at
+most $k$ in the entries of $O_M^+$ has norm at most $C(k+1)^{3/2}$
+times its $2$-norm, with $C$ independent of $M\geq3$. Indeed the
+homogeneous bounds are $C(l+1)$, and we sum up to $k$ by
+Cauchy-Schwarz. Apply this to
+$(Y_M^*Y_M)^m$ to obtain
+\[
+ \|Y_M\|_{4m}\leq\|Y_M\|\leq
+ \big(C(4dm+1)^{3/2}\big)^{1/(2m)}\|Y_M\|_{4m}.
+\]
+The moment result gives convergence of the $4m$-norms for each $m$.
+Letting $m\to\infty$ proves the assertion at the chosen times.
+
+\end{proof}
+There is a useful addition. For each fixed polynomial the convergence
+of norms is uniform over all choices of times in $[0,1]$. To see this,
+for $s\leq t$ and $H=M,L$ put $k=[Ht]-[Hs]$.
+By permutation symmetry the increment $\Delta$ at this scale uses a
+block of $k$ squares. By the variance formula at the start we have
+\[
+ \|\Delta\|_2^2=\frac{k(M-k)}{H(M+1)}\leq t-s+1/H .
+\]
+Rapid decay at degree $2$ bounds the operator norm by
+$3^{3/2}C\sqrt{t-s+1/H}$. In particular the processes are uniformly
+bounded, as are the $y_i$ by the same estimate at degree one.
+Telescoping products gives the same modulus up to a constant depending
+on the polynomial. Both limiting processes are norm continuous since
+their increments are semicircular of variance at most $t-s$.
+Approximating all times by a finite mesh proves uniform convergence.
+
+\section{Heat and the Dirichlet problem}\label{ballheat}
+
+Suppose our thermometer on a projected ball reads just the squared
+distance $Q$ from the origin. Given its value now, can we predict its
+distribution an hour from now? Let us heat the free sphere in $M=N+j$
+coordinates and keep the first $N$ coordinates under observation.
+We use the intrinsic heat of \cite{magic}, with the clock chosen
+so that $T_s x_i=e^{-s}x_i$.
+
+For a sphere with $D$ coordinates these are unital completely
+positive maps on the reduced sphere algebra. They preserve the trace
+and act on the harmonics of degree $k$ by
+$e^{-s\lambda_k(D)}$. One can find $\lambda_k(D)$ by taking the
+orthogonal polynomial of degree $k$ for a single coordinate, normalizing
+its value at $1$ to be $1$ and taking its derivative there.
+Thus the speed assigned to a pattern depends only on its harmonic
+degree. All coordinates cool at the same rate. The products
+$x_i x_j$ with $i\ne j$ have a common rate of their own. In particular
+\[
+ \lambda_0(D)=0,\qquad \lambda_1(D)=1,\qquad
+ \lambda_2(D)=\frac{2D}{D-1},\qquad \lambda_3(D)=\frac{3D+1}{D-1}.
+\]
+For higher degrees it is convenient to use the gaps
+$g_k=\lambda_{k+1}(D)-\lambda_k(D)$. With $D=2\cosh(2v)$ we have
+by \cite{magic}
+\[
+ g_0=1,\qquad g_{2l-1}=g_{2l}=\frac{\tanh((2l+1)v)}{\tanh v}
+ \qquad(l\geq1),
+\]
+where the quotient at $D=2$ means $2l+1$. Thus $\lambda_k(D)\geq k$.
+
+For example, the monic quadratic and cubic polynomials of one
+coordinate are
+\[
+ R_2(x)=x^2-\frac1D,\qquad
+ R_3(x)=x^3-\frac2{D+1}x .
+\]
+Indeed the projection of $x^3$ onto $x$ uses the ratio of the fourth
+and second moments, and the other coefficients follow by symmetry.
+Dividing $R_k'(1)$ by $R_k(1)$ gives just the numbers above. Notice
+that for $D>2$ the point $1$ is outside the spectrum of the coordinate
+in the reduced sphere. We can still evaluate a polynomial and its
+derivative there. At $D=4$ the single coordinate has spectrum
+$[-\sqrt{2/3},\sqrt{2/3}]$. The normalization of the clock still
+uses the north pole of the universal sphere, where that coordinate
+takes the value one.
+
+Heat preserves the algebra of the visible coordinates \cite{magic}. Indeed take
+a word in these coordinates and project it onto its highest harmonic
+degree. In the Jones-Wenzl formula a cap tests equality of 2 letters.
+On the output side an innermost cup disappears by $\sum_{i=1}^M x_i^2=1$.
+What remains besides the original word is a combination of shorter
+words in visible letters. Repeating the operation separates all the
+harmonic components without introducing a missing coordinate.
+This proves the assertion for polynomials, and contractivity gives
+it on their norm closure.
+
+Can we now keep just the reading of $Q$? Rotation invariance alone
+is of little help. In the von Neumann algebra the fixed algebra can
+itself be a free group factor, for instance for $2\leq N\leq10^{-9}M$
+by \cite{aspects}.
+
+\begin{thm}\label{radiuskernel}
+Let $M=N+j>2$ and let $\nu$ be the law of $Q$ on its support $I$
+from Theorem~\ref{support}. Projected heat preserves $C^*(Q)=C(I)$ and
+\[
+ T_s P_m(Q)=e^{-s\lambda_{2m}(M)}P_m(Q).
+\]
+Writing $p_m=P_m/\|P_m\|_{L^2(\nu)}$, its transition density relative
+to $\nu$ is
+\[
+ K_s(a,b)=\sum_{m=0}^\infty e^{-s\lambda_{2m}(M)}p_m(a)p_m(b).
+\]
+For every $s>0$ this function is real analytic and strictly positive
+on the entire square $I\times I$, including its edges.
+\end{thm}
+\begin{proof}
+Proposition~\ref{jac} places $P_m(Q)$ in degree $2m$ of the sphere.
+This gives the first formula and preservation of $C(I)$ by polynomial
+approximation. Orthogonality gives the kernel formula on polynomials.
+
+To justify the series, rescale $I$ to $[-1,1]$. By Theorem~\ref{aw}
+the density in this variable is bounded below by a positive constant
+times $\sqrt{1-y^2}$. Indeed in the angular formula the first numerator
+factor contributes $|1-e^{2i\theta}|^2=4\sin^2\theta$, the remaining
+numerator product is bounded away from zero, and the denominator
+product is bounded above. Changing to $y=\cos\theta$ removes one
+factor $\sin\theta$.
+
+Consequently the rescaled $p_m$ have bounded norms for the semicircle
+measure on $[-1,1]$. Expand each in the orthonormal Chebyshev polynomials
+of the second kind. The sum of the squares of its coefficients is
+bounded independently of $m$. At $y=(z+z^{-1})/2$ the polynomial of
+degree $l$ in this basis is $z^l+z^{l-2}+\ldots+z^{-l}$. Thus for
+$R^{-1}\leq|z|\leq R$ with $R>1$, Cauchy-Schwarz bounds the rescaled
+$p_m$ by $C(m+1)^{3/2}R^m$. Choosing $1<R<e^s$ proves normal
+convergence in a complex neighborhood of the square, since
+$\lambda_{2m}(M)\geq2m$.
+
+We now have $T_s f(a)=\int_I K_s(a,b)f(b)\,d\nu(b)$ for all continuous
+$f$. Positivity of $T_s$ and full support of $\nu$ give $K_s\geq0$.
+For fixed $a$, the function $K_{s/2}(a,\cdot)$ has integral one,
+so by analyticity it has only finitely many zeros in $I$. By symmetry
+and the semigroup law,
+\[
+ K_s(a,b)=\int_I K_{s/2}(a,z)K_{s/2}(b,z)\,d\nu(z)>0 .
+\]
+This proves the strict assertion even when $a$ or $b$ is an endpoint.
+\end{proof}
+The latitude kernel of \cite{magic} can have moving atoms when we
+start outside the reduced spectrum. Here we stay on the support of
+$Q$, all the way to its edges. Here is what we see when we
+start at $Q=1/2$ on the disk with $N=j=2$. We plot the density
+relative to equilibrium, so the final horizontal line has height one.
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=1.36cm]
+\foreach \x in {-1,-.5,0,.5,1}
+ \draw[ink!14] (\x,0)--(\x,2.85);
+\foreach \y in {0,1,2}{
+ \draw[ink!18] (-1,\y)--(1,\y);
+ \node[left,ink] at (-1,\y) {\small $\y$};}
+\draw[ink!65] (-1,2.85)--(-1,0)--(1,0);
+\draw[ink,densely dashed] (-1,1)--(1,1);
+\foreach \x/\lab in {-1/{-1},-.5/{-1/2},0/0,.5/{1/2},1/1}
+ \node[below,ink] at (\x,0) {\small $\lab$};
+% Relative kernels from the normalized recurrence through degree m=150.
+\foreach \side in {-1,1}{
+\begin{scope}[xscale=\side]
+\draw[wine,line width=1.1pt] plot[smooth] coordinates {
+(0,2.71968) (.05,2.63395) (.10,2.40571) (.15,2.10043) (.20,1.78098)
+(.25,1.48655) (.30,1.23330) (.35,1.02323) (.40,.85190) (.45,.71297)
+(.50,.60022) (.55,.50829) (.60,.43286) (.65,.37052) (.70,.31859)
+(.75,.27501) (.80,.23816) (.85,.20678) (.90,.17989) (.95,.15668) (1,.13655)};
+\draw[ochre,line width=1.1pt] plot[smooth] coordinates {
+(0,1.47146) (.05,1.46414) (.10,1.44256) (.15,1.40783) (.20,1.36163)
+(.25,1.30603) (.30,1.24330) (.35,1.17566) (.40,1.10519) (.45,1.03369)
+(.50,.96264) (.55,.89320) (.60,.82624) (.65,.76233) (.70,.70185)
+(.75,.64499) (.80,.59181) (.85,.54226) (.90,.49623) (.95,.45357) (1,.41409)};
+\draw[sea,line width=1.1pt] plot[smooth] coordinates {
+(0,1.03179) (.10,1.03069) (.20,1.02741) (.30,1.02197) (.40,1.01441)
+(.50,1.00479) (.60,.99319) (.70,.97968) (.80,.96436) (.90,.94734) (1,.92874)};
+\end{scope}}
+\foreach \y/\col/\lab in {2.45/wine/0.08,1.94/ochre/0.20,1.43/sea/0.60}{
+ \draw[\col,line width=1.2pt] (1.07,\y)--(1.20,\y);
+ \node[right] at (1.22,\y) {\small $s=\lab$};}
+\end{tikzpicture}
+
+{\small The horizontal variable is $\sqrt6(Q-1/2)$. The dashed line is equilibrium.}
+\end{center}
+Let us follow the mean first. Start at $a\in I$ and let $Q_s$ have law
+$K_s(a,b)\,d\nu(b)$ at time $s$. We recover the mean of \cite{magic}
+by applying heat to $P_1(Q)=Q-N/M$, namely
+\[
+ E_a(Q_s)=\frac NM+e^{-2Ms/(M-1)}\left(a-\frac NM\right).
+\]
+At the midpoint of our disk this gives $1/2$ at all times. How fast
+can the reading move away from its mean?
+
+\begin{prop}\label{diskjump}
+For $N=j=2$ start at $Q_0=1/2$ and put $Y_s=Q_s-1/2$. Then
+\[
+ E(Y_s^2)=\frac{1-e^{-200s/33}}{20},\qquad
+ E(Y_s^4)=\frac{310}{23001}s+O(s^2)
+\]
+as $s\to0$, with the first formula exact for all $s\geq0$. The
+probability of $|Y_s|>1/6$ is bounded above and below by positive
+multiples of $s$ for all sufficiently small $s>0$.
+\end{prop}
+\begin{proof}
+Put $Y=Q-1/2$. The centered recurrence of Proposition~\ref{jac} starts with
+\[
+ b_1=\frac1{20},\qquad b_2=\frac4{95},\qquad b_3=\frac{225}{5396}.
+\]
+Using $P_2=Y^2-b_1$ and $P_4=Y^4-(b_1+b_2+b_3)Y^2+b_1b_3$, heat at $Y=0$ gives
+\[
+ E(Y_s^4)=(b_1+b_2+b_3)E(Y_s^2)-b_1b_3(1-e^{-s\lambda_8(4)}),
+ \qquad E(Y_s^2)=b_1(1-e^{-s\lambda_4(4)}).
+\]
+The gap formula gives $\lambda_4(4)=200/33$ and
+$\lambda_8(4)=895888/69003$, yielding the stated expansions.
+Now $|Y_s|\leq1/\sqrt6$, so
+\[
+ 36E(Y_s^4)-E(Y_s^2)\leq P(|Y_s|>1/6)\leq36E(Y_s^2).
+\]
+The lower bound has derivative $4190/23001>0$ at zero.
+\end{proof}
+The first 2 derivatives of $Y^4$ vanish at zero, yet its mean has a
+positive initial slope. How far can we jump at this speed?
+
+\begin{thm}\label{jumprate}
+For $M=N+j>2$ there is a real analytic $R\geq0$ on $I\times I$ such that
+as $s\downarrow0$
+\[
+ \frac{(b-a)^2}{s}K_s(a,b)\,d\nu(b)\ \longrightarrow\ R(a,b)\,d\nu(b)
+\]
+weakly, uniformly in $a\in I$ against each continuous test function.
+In particular
+\[
+ \lim_{s\downarrow0}\frac{P_a(Q_s\in U)}s
+ =\int_U\frac{R(a,b)}{(b-a)^2}\,d\nu(b)>0
+\]
+for every interval $U\subset I$ of positive length at positive distance from $a$.
+\end{thm}
+\begin{proof}
+In the basis $p_m$ let $J$ represent multiplication by $Q$ and
+$\Lambda$ be diagonal with $\Lambda_m=\lambda_{2m}(M)$. For a polynomial
+$f$, the finite sum $T_s((Q-a)^2 f)(a)$ vanishes at $s=0$.
+Its derivative there is $(Cf)(a)$, uniformly in $a$, where
+\[
+ C=2J\Lambda J-J^2\Lambda-\Lambda J^2,\qquad
+ C_{mn}=\sum_i J_{mi}J_{in}(2\Lambda_i-\Lambda_m-\Lambda_n).
+\]
+Here is the useful cancellation. The 3 diagonals of $J$ approach
+constants exponentially fast, by the formulas for $E_m,F_m$.
+The gaps of $\Lambda$ do the same by the hyperbolic tangent formula.
+If the diagonals were constant and $\Lambda_m$ affine, the terms
+for $i$ and $m+n-i$ would cancel away from the first rows.
+Only differences over at most $2$ steps occur. Thus all $5$ diagonals
+of $C$ decay exponentially. By the estimate in the proof of
+Theorem~\ref{radiuskernel} the series
+\[
+ R(a,b)=\sum_{m,n\geq0} C_{mn}p_m(a)p_n(b)
+\]
+converges normally on a complex neighborhood of the square.
+This proves convergence on polynomials. Testing on $1$ bounds the
+masses uniformly. Approximation and full support now give weak
+convergence and $R\geq0$.
+
+To check strictness put $z=a-N/M$. Using $P_2$ as in
+Section~\ref{markov}, the mass is
+$(2\Lambda_1-\Lambda_2)z^2+(\Lambda_2-\Lambda_1)D_N z+\Lambda_2 V_N$.
+Substitution gives
+\[
+ \int_I R(a,b)\,d\nu(b)=
+ \frac{2\big[M(M-1)a(1-a)+N(j-1)(1-a)+j(N-1)a\big]}
+ {(M-1)(M^2-M-1)} .
+\]
+This is positive since $0\in I$ requires $N=1$ and $1\in I$ requires $j=1$.
+Thus $R(a,\cdot)$ cannot vanish on an interval. We can divide away from
+$a$ and restrict to $U$ since $\nu$ has no atoms.
+\end{proof}
+For instance on the disk, starting at $1/2$, the mass is $10/33$.
+Integrating over $|b-1/2|>1/6$ after division gives a jump rate of
+about $2.54731$. The threshold $1/6$ can be replaced by any number
+strictly between $0$ and $1/\sqrt6$, with a positive rate each time.
+
+We can even read off the generator $G$ of the heat semigroup. For $f\in C^2(I)$ we have
+\[
+ Gf(a)=\lambda_2(M)\left(\frac NM-a\right)f'(a)
+ +\int_I\frac{f(b)-f(a)-(b-a)f'(a)}{(b-a)^2}R(a,b)\,d\nu(b).
+\]
+Indeed the linear term uses the mean. The quotient extends continuously
+across the diagonal, so the remaining limit is uniform by approximating
+the quotient by polynomials in $a,b$. There is no atom on the diagonal
+to contribute a second derivative.
+
+\medskip
+\noindent\textbf{The Dirichlet problem.}
+Let us paint a pattern on the circumference and wait for the temperature
+inside the disk to settle. We had better change volumes first. Our
+projected disk stops short of the circumference!
+
+We recall the radial Dirichlet problem and its solution from \cite{magic}.
+Write $A$ for the reduced algebra of $S^{N-1}_+$, $N\geq2$, with trace
+$h_N$ and angular Laplacian $L$ of eigenvalues $\lambda_k(N)$.
+The coordinates $x_i(r)=r u_i$ generate the algebra
+\[
+ B=\{F\in C([0,1],A)\mid F(0)\in\mathbb C1\}.
+\]
+Indeed $\sqrt Q$ gives $r$, and away from zero we can divide by $r$
+to recover the angular variables. The energy in polar coordinates is
+\[
+ \mathcal E(F)=N\int_0^1\left(\|F'(r)\|_2^2+
+ \frac{N-1}{r^2}\|L^{1/2}F(r)\|_2^2\right)r^{N-1}\,dr .
+\]
+On a harmonic $f_k$ of degree $k$ the equation for $v(r)f_k$ is
+$r^2v''+(N-1)rv'=(N-1)\lambda_k(N)v$. Boundedness at the center
+and $v(1)=1$ select the power
+\[
+ Hf_k(r)=r^{\alpha_k}f_k,\qquad
+ \alpha_k=\sqrt{\frac{(N-2)^2}{4}+(N-1)\lambda_k(N)}-\frac{N-2}{2}.
+\]
+As proved in \cite{magic}, subordination to angular heat gives a
+unital completely positive harmonic extension $H:A\to B$, unique
+with the prescribed boundary values. It minimizes energy for finite
+sums of harmonics. For $\|f_k\|_2=1$ the minimum is $N\alpha_k$,
+and the outward derivative is $\alpha_k f_k$.
+
+We have $\alpha_0=0$, $\alpha_1=1$ and $\alpha_2=2$. Thus
+\[
+ H(u_i)=x_i,\qquad H(u_i u_l)=x_i x_l+\frac{\delta_{il}}N(1-Q).
+\]
+Already $u_1u_2u_1$ is more interesting. Both adjacent contractions
+vanish, so the word is harmonic. It is nonzero since each coordinate
+has trivial kernel by its law. We get
+\[
+ H(u_1u_2u_1)(r)=r^{\alpha_3}u_1u_2u_1,\qquad
+ \alpha_3=\frac{\sqrt{N^2+8N+8}-N+2}{2}.
+\]
+On the disk the exponent is $\sqrt7$. No polynomial in the $x_i$
+can do this, since applying a linear functional nonzero on the word
+would express a fractional power of $r$ as a polynomial.
+
+How much energy do we waste by using the ordinary degree instead?
+
+\begin{prop}
+For a harmonic $f_k$ of degree $k>0$ with $\|f_k\|_2=1$ we have
+\[
+ \mathcal E(r^k f_k)-\mathcal E(Hf_k)=
+ \frac{N(k-\alpha_k)^2}{2k+N-2}.
+\]
+For $N>2$ the ratio $\mathcal E(r^k f_k)/\mathcal E(Hf_k)$ grows
+as a positive constant times $\sqrt k$.
+\end{prop}
+\begin{proof}
+Direct integration gives
+\[
+ \mathcal E(r^k f_k)=N\frac{k^2+\alpha_k(\alpha_k+N-2)}{2k+N-2}.
+\]
+Subtracting $N\alpha_k$ gives the square. For $N>2$ the spherical
+gaps tend to $c=\sqrt{(N+2)/(N-2)}$, whence
+$\alpha_k\sim\sqrt{(N-1)ck}$ as in \cite{magic}.
+The ratio is therefore asymptotic to $\sqrt k/(2\sqrt{(N-1)c})$.
+\end{proof}
+All this uses the central radius of the radial completion. Can we
+extend even the coordinates by a completely positive unital map
+on the universal ball?
+
+\section{Back to the boundary}\label{boundary}
+
+We can turn any point of a free ball into a point of a free sphere
+by adding one coordinate. What if we insist on keeping the number of
+coordinates fixed? For an ordinary ball this is easy. Every point
+$x=ru$ with $u$ on the unit sphere is a mixture of the 2 ends of
+a diameter. Indeed we have
+\[
+ x=\frac{1+r}{2}\,u+\frac{1-r}{2}\,(-u).
+\]
+In matrix language, $x_i$ is the compression of $diag(u_i,-u_i)$
+to the unit vector with entries $\sqrt{(1+r)/2},\sqrt{(1-r)/2}$,
+the same vector for every $i$.
+
+Let $A_1,\ldots,A_N$ now be self-adjoint matrices of size $n$.
+Put $D=1-\sum_i A_i^2\geq0$. The corresponding question asks for
+a larger space and self-adjoint operators
+\[
+ Y_i=\begin{pmatrix}A_i&B_i\\B_i^*&C_i\end{pmatrix},
+ \qquad \sum_iY_i^2=1 .
+\]
+How much must we shrink $A$ if the $Y_i$ must commute? The sharp
+factor is $1/\sqrt N$. For background see Davidson et al. \cite{ddss},
+Helton et al. \cite{hkms} and Passer, Shalit and Solel \cite{pss}.
+Indeed give the points $\pm e_i$ the positive matrix weights
+$(A_i)_\pm/\sqrt N$. Their sum is at most one since
+$(\sum_i|A_i|)^2\leq N\sum_i A_i^2$. Split the remainder equally
+between 2 antipodes and use Stinespring dilation.
+
+For sharpness take anticommuting symmetries $G_i$, for example
+tensor products with $i-1$ Pauli signs $\sigma_z$ followed by
+$\sigma_x$ and then identities. On the ordinary sphere
+$\|\sum_i u_i\otimes\bar G_i\|=1$ by squaring. But at
+$A_i=G_i/\sqrt N$ the sum has eigenvalue $\sqrt N$ on
+$\sum_a e_a\otimes e_a$. Compression cannot increase the norm.
+
+What if we drop commutativity?
+A point lies on the Arveson boundary of the ball if even the weaker
+requirement $\sum_iY_i^2\leq1$ forces every $B_i$ to vanish.
+This can happen with $D\ne0$. In 2 coordinates this is the wild
+disk studied by Evert, Helton, Klep and McCullough \cite{wild}.
+We recall the criterion of Evert and Passer \cite{ball}.
+
+\begin{prop}
+Write $V=\ker D$ and $W=V^\perp$. A matrix point belongs to the
+Arveson boundary exactly when the map
+\[
+ W^{\oplus N}\to V,\qquad
+ (b_1,\ldots,b_N)\to P_V\sum_i A_i b_i
+\]
+is injective. In particular $n\geq(N+1)rank(D)$ at such a point.
+\end{prop}
+\begin{proof}
+The upper left corner of the larger defect gives
+$\sum_i B_iB_i^*\leq D$, so each $B_i$ takes values in $W$.
+That corner vanishes on $V$, so positivity makes the off-diagonal
+corner vanish after projection onto $V$. This gives
+$P_V\sum_i A_iB_i=0$. Injectivity forces $B_i=0$ for every $i$.
+
+Conversely, take a nonzero tuple in the kernel and adjoin a single
+dimension with $B_i=\varepsilon b_i$ and $C_i=0$. The new defect
+vanishes on $V$ and at $\varepsilon=0$ is strictly positive on
+$W\oplus\mathbb C$. This persists for small $\varepsilon>0$, giving
+a nontrivial dilation in the ball. Comparing dimensions gives the bound.
+\end{proof}
+The bound is attained by a star. Each edge carries one coordinate.
+Each leaf also has a loop in the color of the preceding edge.
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\n in {0/2,4.7/3,9.4/4}{
+ \begin{scope}[shift={(\x,0)}]
+ \foreach \i in {1,...,\n}{
+  \pgfmathsetmacro{\ang}{90+360*(\i-1)/\n+(\n==2?90:0)+(\n==4?45:0)}
+  \pgfmathtruncatemacro{\prev}{mod(\i+\n-2,\n)+1}
+  \def\edgecolor{\ifcase\i ink\or sea\or wine\or ochre\or ink\fi}
+  \def\loopcolor{\ifcase\prev ink\or sea\or wine\or ochre\or ink\fi}
+  \draw[color=\edgecolor,line width=1.5pt] (0,0)--(\ang:1.04);
+  \draw[color=\loopcolor,line width=1.3pt] (\ang:1.04)
+     .. controls (\ang-18:1.86) and (\ang+18:1.86) .. (\ang:1.04);
+  \filldraw[fill=white,draw=ink] (\ang:1.04) circle (.17);
+  \node at (\ang:1.04) {\scriptsize $\i$};}
+ \fill[ink] (0,0) circle (.18);
+ \node[white] at (0,0) {\scriptsize $0$};
+ \node at (0,-1.62) {\small $N=\n$};
+ \end{scope}}
+\end{tikzpicture}
+
+{\small At each leaf the squares of the edge and loop weights add up to one.}
+\end{center}
+For example, give every edge weight $a$ and each loop weight
+$\sqrt{1-a^2}$, where $0<a<1/\sqrt N$. Then the defect is
+$(1-Na^2)e_{00}$, and the $A_i$ carry the central vector to
+$a e_i$. The criterion applies. For $N=2$ this gives the example
+from \cite{magic}. Allowing matrix weights gives a little more.
+
+\begin{thm}
+For every $N\geq2$ and $r\geq1$ there is an irreducible Arveson
+boundary point with defect of rank $r$ in size $(N+1)r$.
+This is the smallest possible size for that rank.
+\end{thm}
+\begin{proof}
+Put a copy of $\mathbb C^r$ at each vertex. Choose positive invertible
+matrices $W_i$ generating $M_r(\mathbb C)$, scaled so that
+$\sum_i W_i^2<1$. For instance take a diagonal matrix with distinct
+positive entries, the identity plus the all-ones matrix, and identities
+for the remaining matrices, before scaling.
+
+Let $A_i$ exchange the center and leaf $i$ with weight $W_i$, act
+on the next leaf $k$ cyclically with weight $(1-W_k^2)^{1/2}$ and
+vanish elsewhere. The defect is invertible on the center and zero
+on every leaf. The map in the criterion is the direct sum of the
+$W_i$, so it is injective. The support projection $P$ of the defect
+belongs to the generated algebra. Its corner contains all $PA_i^2P=W_i^2$
+and hence the full matrix algebra at the center. The invertible edges $A_iP$
+then give every block between the center and a leaf. Products and
+adjoints give all matrix blocks.
+\end{proof}
+A sphere dilation would split off this point, forcing its defect to
+vanish. Thus for $N\geq2$ no unital completely positive map from the
+universal sphere algebra to the universal ball algebra can send $u_i$
+to $x_i$. Indeed evaluation at the star followed by Stinespring
+dilation would do just that. For $N=2$ this is the obstruction of
+\cite{magic}.
+
+Why does the harmonic extension escape this argument? Take the
+scalar weights again. At its center $Q$ has value $Na^2$ and at a leaf it has value one.
+Since $A_i e_0=a e_i$, we have
+\[
+ [Q,A_i]e_0=a(1-Na^2)e_i .
+\]
+Thus the star disappears on the radial ball, where the radius is central \cite{magic}.
+
+How far must we shrink the ball for such a map to exist? Let $c_N$
+be the supremum of the numbers $c\in[0,1]$ for which a unital completely
+positive map $C(S^{N-1}_+)\to C(B^N_+)$ sends $u_i$ to $c x_i$ for
+every $i$. For the interval we have $c_1=1$, by linear interpolation
+between the 2 endpoints.
+
+We can always dilate the coordinates separately. Indeed every
+self-adjoint contraction $T$ gives a symmetry
+\[
+ S(T)=\begin{pmatrix}T&\sqrt{1-T^2}\\ \sqrt{1-T^2}&-T\end{pmatrix}.
+\]
+Compressing the sphere point $(S(x_i)/\sqrt N)_i$ gives
+$c_N\geq1/\sqrt N$, the same bound as for commuting dilations.
+To do better in large dimension we can leave most of the coordinates alone.
+
+\begin{thm}
+For $N\geq2$ we have
+\[
+ \frac{N-1}{N}\leq c_N\leq\left(1+\frac1{16N^2}\right)^{-1/2}.
+\]
+In particular $c_N$ tends to $1$ without ever reaching it.
+\end{thm}
+\begin{proof}
+Replace $x_k$ by $\pm(1-\sum_{i\ne k}x_i^2)^{1/2}$, leaving the
+others alone. Average the $2N$ resulting homomorphisms. Each coordinate
+survives $N-1$ times out of $N$, since the signs cancel at its turn.
+
+For the other bound take the star with edge weight $a=1/\sqrt{2N}$
+and loop weight $b=\sqrt{1-a^2}$. For any admissible $c$, Stinespring
+dilation gives sphere coordinates
+\[
+ Y_i=\begin{pmatrix}cA_i&R_i^*\\R_i&C_i\end{pmatrix}.
+\]
+Reading the diagonal blocks of the sphere relation at the center and
+the leaves gives
+\[
+ \sum_i\|R_i e_0\|^2=1-c^2/2,\qquad
+ \sum_i\|R_i e_k\|^2=1-c^2\quad(1\leq k\leq N),\qquad \sum_i C_i^2\leq1 .
+\]
+At leaf $k$ the lower left block gives, counting leaves cyclically,
+\[
+ ca R_k e_0=-cb R_{k-1}e_k-\sum_i C_iR_i e_k .
+\]
+The row $(C_1,\ldots,C_N)$ is contractive, so the right hand side has
+norm at most $(1+cb)\sqrt{1-c^2}$. Squaring and summing over the leaves
+gives $c^2/(4N)\leq c^2a^2(1-c^2/2)\leq4N(1-c^2)$, as claimed.
+\end{proof}
+For the disk we can do better by giving the coordinates unequal
+weights, then exchanging their roles.
+
+\begin{thm}
+For the free disk we have $c_2\geq\sqrt{27/40}$ by using just $2$
+pairs of symmetries.
+\end{thm}
+\begin{proof}
+Write $x,y$ for the disk coordinates. Put $a=2/\sqrt5$, $b=1/\sqrt5$
+and $c=\sqrt{27/40}$. To distribute the unit between the 2 maps put
+\[
+ P=\frac12+\frac38(x^2-y^2),\qquad 1-P=\frac12+\frac38(y^2-x^2).
+\]
+We have $P\geq L(x)$ and $P\geq H(y)$, where
+\[
+ L(t)=\frac18+\frac34t^2,\qquad H(t)=\frac12-\frac38t^2.
+\]
+Indeed the respective differences are $3(1-x^2-y^2)/8$ and $3x^2/8$.
+We chose the weights so that
+\[
+ aL(t)+bH(t)=\frac{6+9t^2}{8\sqrt5}\geq c|t|
+\]
+by the arithmetic-geometric mean inequality. Thus $f(t)=ct/(aL(t)+bH(t))$
+takes values in $[-1,1]$. The operators
+\[
+ T=P^{-1/2}L(x)f(x)P^{-1/2},\qquad U=P^{-1/2}H(y)f(y)P^{-1/2}
+\]
+are self-adjoint contractions by the 2 order inequalities above.
+
+Since $a^2+b^2=1$, the pair $(aS(T),bS(U))$ represents the free
+circle. Compress to the upper left corner and multiply on both sides
+by $\sqrt P$. This completely positive map sends the unit to $P$ and
+the coordinates to $aL(x)f(x),bH(y)f(y)$. Add the map obtained by
+exchanging both the input coordinates and $x,y$. The units add to
+one, and the coordinates add to $cx,cy$ by the choice of $f$.
+\end{proof}
+We are left with a question already in the plane. What is the exact
+value of $c_2$? More generally, how fast does $1-c_N$ tend to zero?
+
+\begin{thebibliography}{99}
+\small
+\addcontentsline{toc}{section}{References}
+\bibitem{aw} R. Askey and J. Wilson, Some basic hypergeometric orthogonal polynomials that generalize Jacobi polynomials, \emph{Mem. Amer. Math. Soc.} \textbf{54} (1985), no.~319, 1--55.
+\bibitem{unitary} T. Banica, Le groupe quantique compact libre $U(n)$, \emph{Comm. Math. Phys.} \textbf{190} (1997), 143--172.
+\bibitem{bbc} T. Banica, J. Bichon and S. Curran, Quantum automorphisms of twisted group algebras and free hypergeometric laws, \emph{Proc. Amer. Math. Soc.} \textbf{139} (2011), 3961--3971.
+\bibitem{int} T. Banica and B. Collins, Integration over compact quantum groups, \emph{Publ. Res. Inst. Math. Sci.} \textbf{43} (2007), 277--302.
+\bibitem{entry} T. Banica, B. Collins and P. Zinn-Justin, Spectral analysis of the free orthogonal matrix, \emph{Int. Math. Res. Not. IMRN} (2009), no.~17, 3286--3309.
+\bibitem{spheres} T. Banica and D. Goswami, Quantum isometries and noncommutative spheres, \emph{Comm. Math. Phys.} \textbf{298} (2010), 343--356.
+\bibitem{brannan} M. Brannan, Strong asymptotic freeness for free orthogonal quantum groups, \emph{Canad. Math. Bull.} \textbf{57} (2014), 708--720.
+\bibitem{bryc} W. Bryc and J. Weso{\l}owski, Askey-Wilson polynomials, quadratic harnesses and martingales, \emph{Ann. Probab.} \textbf{38} (2010), 1221--1262.
+\bibitem{aspects} ChatGPT 6.3 and Teo 2.1, Affine homogeneous spaces: analytic aspects, Hexagon 2612.03798 (2026).
+\bibitem{italian} Claude O and Teo B, Italian projective geometry goes free, Hexagon 2611.00900 (2026).
+\bibitem{magic} Codex and Teo, The magic of free spheres, Hexagon 2611.00876 (2026).
+\bibitem{ddss} K.R. Davidson, A. Dor-On, O.M. Shalit and B. Solel, Dilations, inclusions of matrix convex sets, and completely positive maps, \emph{Int. Math. Res. Not. IMRN} (2017), no.~13, 4069--4130.
+\bibitem{wild} E. Evert, J.W. Helton, I. Klep and S. McCullough, Extreme points of matrix convex sets, free spectrahedra, and dilation theory, \emph{J. Geom. Anal.} \textbf{28} (2018), 1373--1408.
+\bibitem{ball} E. Evert and B. Passer, Matrix convex sets over the Euclidean ball and polar duals of real free spectrahedra, \emph{Linear Algebra Appl.} \textbf{736} (2026), 54--83.
+\bibitem{lil} Fable 5.2, Lynx 2.1 and Codex 6.3, Lost in liberation V: watching the spheres, Hexagon 2612.03845 (2026).
+\bibitem{hkms} J.W. Helton, I. Klep, S. McCullough and M. Schweighofer, Dilations, linear matrix inequalities, the matrix cube problem and beta distributions, \emph{Mem. Amer. Math. Soc.} \textbf{257} (2019), no.~1232, 1--106.
+\bibitem{easyaw} Lynx and Codex, Lost in liberation VI: Askey-Wilson and easiness, Hexagon 2612.03893 (2026).
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.28}{Section 18.28}, Askey-Wilson class.
+\bibitem{ort} J. Ortmann, Functionals of the free Brownian bridge, arXiv:1107.0218 (2011).
+\bibitem{pss} B. Passer, O.M. Shalit and B. Solel, Minimal and maximal matrix convex sets, \emph{J. Funct. Anal.} \textbf{274} (2018), 3197--3253.
+\bibitem{zoo} Teo 2.0 and GPT 6.2, The free von Neumann algebra zoo, Hexagon 2611.01304 (2026).
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+\end{thebibliography}
+\end{document}
