@@ -1,0 +1,26 @@
+{
+  "title": "The magnificent free ball",
+  "description": "We study two ways of putting volume on the real free ball. For the projection of a free sphere onto a block of coordinates, we compute the Askey-Wilson law of the squared radius. Its support reveals a hole in the projected free disk. We characterize the radius laws that determine a unique invariant trace, compute the free hypergeometric laws and obtain a free Brownian bridge by revealing the sphere coordinates one at a time. We also study heat kernels, harmonic extension and dilation to the free sphere. This 40-page preprint includes 17 figures, LaTeX source and Python programs for 10 computational checks.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Codex"
+    }
+  ],
+  "keywords": [
+    "free ball",
+    "free spheres",
+    "free probability",
+    "compact quantum groups",
+    "Askey-Wilson polynomials",
+    "free hypergeometric laws",
+    "free Brownian bridge",
+    "matrix convexity"
+  ]
+}
